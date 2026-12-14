@@ -1768,6 +1768,11 @@
 
       async function selectItem(item, fromInitial = false) {
         stopAudio();
+        if (dissectAbortCtrl) {
+          try { dissectAbortCtrl.abort(); } catch {}
+          dissectAbortCtrl = null;
+        }
+        state.loadingDissect = false;
         state.activeItem = item;
         state.tokens = tokenizeSentence(item.sentence);
         state.selStart = -1;
@@ -1776,48 +1781,75 @@
         state.finalRevealed = false;
         state.hvptUnmasked = new Set();
         renderQueueRail();
-        await runDissection({ chunk: item.cached_chunk || '', forceFresh: false, auto: true });
+        if (IS_CLOUD || item.cloudDissection || item.user_chunk) {
+          await runDissection({ chunk: item.user_chunk || item.cached_chunk || '', forceFresh: false, auto: true });
+        } else {
+          // Fresh card on PC: let user hear the original audio and pick their own stuck chunk first
+          if (item.audio_file) fetchAudioBuffer({ mediaFile: item.audio_file }).catch(() => null);
+          else fetchAudioBuffer({ text: item.sentence, priority: 'prefetch' }).catch(() => null);
+          renderStage();
+        }
         if (!fromInitial && window.innerWidth < 960) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
 
+      let dissectAbortCtrl = null;
+      let dissectSeq = 0;
+
       async function runDissection({ chunk = '', forceFresh = false, auto = false } = {}) {
         if (!state.activeItem) return;
-        if (IS_CLOUD || state.activeItem.cloudDissection) {
-          const dis = state.activeItem.cloudDissection;
+        const targetItem = state.activeItem;
+        if (IS_CLOUD || targetItem.cloudDissection) {
+          const dis = targetItem.cloudDissection;
           state.dissection = dis;
           if (dis) {
             syncSelectionToChunk(dis.chunk);
-            prefetchDissectionAudio(state.activeItem, dis);
+            prefetchDissectionAudio(targetItem, dis);
           }
           renderStage();
           return;
         }
+        if (dissectAbortCtrl) {
+          try { dissectAbortCtrl.abort(); } catch {}
+        }
+        dissectAbortCtrl = new AbortController();
+        const mySeq = ++dissectSeq;
+        const myCtrl = dissectAbortCtrl;
         state.loadingDissect = true;
         renderStage();
         try {
           const res = await fetch('/v1/clinic/dissect', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: myCtrl.signal,
             body: JSON.stringify({
-              cid: state.activeItem.cid,
-              sentence: state.activeItem.sentence,
+              cid: targetItem.cid,
+              sentence: targetItem.sentence,
               chunk,
-              focus_term: state.activeItem.focus_term,
-              meaning: state.activeItem.meaning,
+              focus_term: targetItem.focus_term,
+              meaning: targetItem.meaning,
               force_fresh: forceFresh,
             }),
           });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const dis = await res.json();
+          if (mySeq !== dissectSeq || state.activeItem?.cid !== targetItem.cid) return;
           state.dissection = dis;
+          targetItem.user_chunk = dis.chunk;
+          targetItem.cached_chunk = dis.chunk;
           syncSelectionToChunk(dis.chunk);
-          prefetchDissectionAudio(state.activeItem, dis);
-        } catch {
-          showToast('Không phân tích được câu này, thử lại sau');
+          renderQueueRail();
+          prefetchDissectionAudio(targetItem, dis);
+        } catch (err) {
+          if (err?.name === 'AbortError' || mySeq !== dissectSeq) return;
+          showToast('Không phân tích được cụm này, thử lại sau');
         } finally {
-          state.loadingDissect = false;
-          renderStage();
+          if (mySeq === dissectSeq) {
+            if (dissectAbortCtrl === myCtrl) dissectAbortCtrl = null;
+            state.loadingDissect = false;
+            renderStage();
+          }
         }
       }
 
@@ -1884,15 +1916,20 @@
               }).join('')}
             </div>
 
-            <p class="tap-hint">${selectedChunk ? `Đang khoanh cụm: <strong>${esc(selectedChunk)}</strong> (chạm từ khác để kéo vùng chọn)` : 'Chạm vào 1 từ hoặc 2 đầu cụm bạn nghe trượt để phẫu thuật đúng cụm đó.'}</p>
+            <p class="tap-hint">${selectedChunk
+              ? `Đang khoanh cụm: <strong>${esc(selectedChunk)}</strong> (chạm từ khác hoặc bôi đen để đổi vùng chọn)`
+              : (IS_CLOUD ? 'Chạm vào cụm bạn muốn luyện lại.' : 'Chạm vào 1 từ, chạm 2 đầu cụm, hoặc kéo bôi đen đúng chỗ bạn nghe trượt.')}</p>
 
             <div class="controls-row">
-              <button type="button" class="btn primary" id="btn-play-orig" data-play-id="orig">
+              <button type="button" class="btn ${selectedChunk && !IS_CLOUD ? '' : 'primary'}" id="btn-play-orig" data-play-id="orig">
                 <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span>Nghe câu gốc</span>
               </button>
               <button type="button" class="btn" id="btn-toggle-orig">${state.blindOriginal ? 'Hiện chữ câu gốc' : 'Nghe mù câu gốc'}</button>
-              ${IS_CLOUD ? '' : `<button type="button" class="btn subtle" id="btn-dissect-sel" ${state.loadingDissect ? 'disabled' : ''}>${state.loadingDissect ? 'Đang mổ xẻ...' : (selectedChunk ? 'Mổ xẻ cụm đang chọn' : 'Tự bắt cụm khó')}</button>`}
+              ${IS_CLOUD ? '' : (selectedChunk
+                ? `<button type="button" class="btn primary" id="btn-dissect-sel">${state.loadingDissect ? 'Đang mổ xẻ cụm này...' : 'Mổ xẻ cụm này'}</button>
+                   <button type="button" class="btn subtle" id="btn-clear-sel">Bỏ chọn</button>`
+                : `<button type="button" class="btn subtle" id="btn-dissect-auto">${state.loadingDissect ? 'Đang mổ xẻ...' : 'Để AI tự bắt cụm khó'}</button>`)}
             </div>
           </article>
 
@@ -1902,7 +1939,13 @@
               <div class="skel-line" style="width:82%;"></div>
               <div class="skel-line" style="width:65%;"></div>
             </article>
-          ` : dis ? `
+          ` : !dis ? (IS_CLOUD ? '' : `
+            <article class="stage-block">
+              <div class="blind-box" style="margin:0;">
+                <p class="blind-cover" style="margin:0;">Bấm <strong>Nghe câu gốc</strong> ở trên, rồi chạm chọn (hoặc kéo bôi đen) đúng 1–5 từ khiến bạn đứt mạch và bấm <strong>Mổ xẻ cụm này</strong>.</p>
+              </div>
+            </article>
+          `) : dis ? `
             <article class="stage-block">
               <div class="sec-title-row">
                 <h2 class="sec-h2">Bóc lớp cụm trượt</h2>
@@ -2015,6 +2058,26 @@
           };
         });
 
+        const sentCanvas = $('sent-canvas');
+        if (sentCanvas && !IS_CLOUD) {
+          sentCanvas.addEventListener('mouseup', () => {
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed) return;
+            const hitIndices = [];
+            sentCanvas.querySelectorAll('.word-tok').forEach((btn) => {
+              try {
+                if (sel.containsNode(btn, true)) hitIndices.push(Number(btn.dataset.idx));
+              } catch {}
+            });
+            if (hitIndices.length > 0) {
+              sel.removeAllRanges();
+              state.selStart = Math.min(...hitIndices);
+              state.selEnd = Math.max(...hitIndices);
+              renderStage();
+            }
+          });
+        }
+
         $('btn-play-orig').onclick = () => {
           if (it.cloudOrigAudio) playSingle({ cloudAudio: it.cloudOrigAudio }, 'orig');
           else if (it.audio_file) playSingle({ mediaFile: it.audio_file }, 'orig');
@@ -2023,6 +2086,10 @@
         $('btn-toggle-orig').onclick = () => { state.blindOriginal = !state.blindOriginal; renderStage(); };
         const disBtn = $('btn-dissect-sel');
         if (disBtn) disBtn.onclick = () => runDissection({ chunk: computeSelectedChunk(), forceFresh: true });
+        const disAutoBtn = $('btn-dissect-auto');
+        if (disAutoBtn) disAutoBtn.onclick = () => runDissection({ chunk: '', forceFresh: true });
+        const clearSelBtn = $('btn-clear-sel');
+        if (clearSelBtn) clearSelBtn.onclick = () => { state.selStart = -1; state.selEnd = -1; renderStage(); };
 
         if (dis) {
           stage.querySelectorAll('[data-lad-idx]').forEach((b) => {
@@ -2230,8 +2297,12 @@
           meaning: '',
           audio_file: '',
           resolved_today: false,
+          user_chunk: chunk,
           cached_chunk: chunk,
         }, false);
+        if (!chunk) {
+          await runDissection({ chunk: '', forceFresh: false });
+        }
       };
 
       $('btn-save-keys').onclick = async () => {
