@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Listening Clinic" />
+  <title>Listening Clinic — Phòng khám nghe 5 phút</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --target-min: 32px;
+
+      /* Dark Nocturne palette (default bedside comfort) */
+      --bg: #121110;
+      --bg-rail: #171513;
+      --surface: #1B1917;
+      --raised: #24211D;
+      --hairline: rgba(245, 236, 222, 0.11);
+      --hairline-strong: rgba(245, 236, 222, 0.22);
+      --ink: #F2ECE2;
+      --muted: #B6ACA0;
+      --dim: #8A8074;
+      --accent: #E09F52;
+      --accent-ink: #1A140C;
+      --accent-soft: rgba(224, 159, 82, 0.15);
+      --sage: #7BB48A;
+      --sage-ink: #0D1A11;
+      --sage-soft: rgba(123, 180, 138, 0.15);
+      --danger: #D9776C;
+      --danger-soft: rgba(217, 119, 108, 0.14);
+      --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.72);
+      --scrollbar-thumb: rgba(245, 236, 222, 0.18);
+      --scrollbar-track: transparent;
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F5F6F8;
+      --bg-rail: #ECEEF2;
+      --surface: #FFFFFF;
+      --raised: #E4E7EE;
+      --hairline: rgba(22, 24, 28, 0.10);
+      --hairline-strong: rgba(22, 24, 28, 0.20);
+      --ink: #16181C;
+      --muted: #525760;
+      --dim: #737985;
+      --accent: #A55E12;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(165, 94, 18, 0.11);
+      --sage: #2D6A40;
+      --sage-ink: #FFFFFF;
+      --sage-soft: rgba(45, 106, 64, 0.12);
+      --danger: #B33B30;
+      --danger-soft: rgba(179, 59, 48, 0.11);
+      --shadow-modal: 0 24px 60px -16px rgba(22, 24, 28, 0.20);
+      --scrollbar-thumb: rgba(22, 24, 28, 0.22);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]):not([data-theme="light"]) {
+        color-scheme: light;
+        --bg: #F5F6F8;
+        --bg-rail: #ECEEF2;
+        --surface: #FFFFFF;
+        --raised: #E4E7EE;
+        --hairline: rgba(22, 24, 28, 0.10);
+        --hairline-strong: rgba(22, 24, 28, 0.20);
+        --ink: #16181C;
+        --muted: #525760;
+        --dim: #737985;
+        --accent: #A55E12;
+        --accent-ink: #FFFFFF;
+        --accent-soft: rgba(165, 94, 18, 0.11);
+        --sage: #2D6A40;
+        --sage-ink: #FFFFFF;
+        --sage-soft: rgba(45, 106, 64, 0.12);
+        --danger: #B33B30;
+        --danger-soft: rgba(179, 59, 48, 0.11);
+        --shadow-modal: 0 24px 60px -16px rgba(22, 24, 28, 0.20);
+        --scrollbar-thumb: rgba(22, 24, 28, 0.22);
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-min: 44px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 960px) {
+      body { padding-bottom: 2.5rem; }
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :where(button, a, [role="button"]) {
+      min-block-size: var(--target-min);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.45rem max(0.85rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.85rem, env(safe-area-inset-right, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 54px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 0.78rem;
+      font-weight: 550;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .progress-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--sage);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 0.4rem 0.52rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    @media (max-width: 440px) {
+      .progress-suffix { display: none; }
+      .icon-btn { padding: 0.38rem 0.44rem; }
+      .brand-title { font-size: 0.9rem; }
+    }
+
+    .icon-btn:hover {
+      background: var(--raised);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .icon-btn .btn-lbl { display: none; }
+    @media (min-width: 680px) {
+      .icon-btn .btn-lbl { display: inline; }
+    }
+
+    /* App Shell Layout */
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1rem max(1rem, env(safe-area-inset-left, 0px)) 0 max(1rem, env(safe-area-inset-right, 0px));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .shell {
+        grid-template-columns: 300px minmax(0, 1fr);
+        align-items: start;
+        padding-top: 1.5rem;
+        gap: 2.25rem;
+      }
+    }
+
+    /* Queue Rail (Desktop Left / Mobile Top Strip) */
+    .queue-rail {
+      background: var(--bg-rail);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 0.875rem;
+    }
+
+    @media (min-width: 960px) {
+      .queue-rail {
+        position: sticky;
+        top: 4.5rem;
+        max-height: calc(100dvh - 5.75rem);
+        overflow-y: auto;
+      }
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 550;
+      min-block-size: 30px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    @media (pointer: coarse) {
+      .seg-btn { min-block-size: 38px; padding: 0.4rem 0.75rem; }
+    }
+
+    .seg-btn.active {
+      background: var(--raised);
+      color: var(--ink);
+    }
+
+    .queue-list {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scroll-snap-type: x proximity;
+    }
+
+    @media (min-width: 960px) {
+      .queue-list {
+        flex-direction: column;
+        overflow-x: visible;
+        padding-bottom: 0;
+        gap: 0.375rem;
+      }
+    }
+
+    .q-item {
+      appearance: none;
+      text-align: left;
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    @media (min-width: 960px) {
+      .q-item { flex: 0 0 auto; width: 100%; }
+    }
+
+    .q-item:hover {
+      border-color: var(--hairline-strong);
+      background: var(--raised);
+    }
+
+    .q-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .q-item.resolved {
+      opacity: 0.72;
+    }
+
+    .q-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .q-deck {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .q-again {
+      flex-shrink: 0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .q-item.active .q-again {
+      background: var(--surface);
+    }
+
+    .q-focus {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .q-done-details {
+      margin-top: 0.65rem;
+      border-top: 1px solid var(--hairline);
+      padding-top: 0.5rem;
+    }
+
+    .q-done-details summary {
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+    }
+
+    .q-done-details[open] summary {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Stage Workspace */
+    .stage {
+      max-width: 68ch;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .stage-block {
+      padding: 0 0 1.65rem 0;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stage-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .stage-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .deck-crumb {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .count-tag {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sentence-canvas {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      margin: 0.4rem 0 0.75rem 0;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.22em 0.3em;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .sentence-canvas.blind-text .word-tok {
+      color: transparent;
+      background: var(--raised);
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    .sentence-canvas.blind-text .word-tok.selected {
+      background: var(--accent-soft);
+    }
+
+    .word-tok {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0.08em 0.22em;
+      margin: -0.08em -0.1em;
+      border-radius: 8px;
+      font: inherit;
+      color: inherit;
+      min-block-size: auto;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .word-tok:hover {
+      background: var(--raised);
+    }
+
+    .word-tok.selected {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+    }
+
+    .tap-hint {
+      font-size: 0.8125rem;
+      color: var(--dim);
+      margin: 0 0 1rem 0;
+      text-wrap: pretty;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--raised);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 650;
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn.sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--sage-ink);
+      font-weight: 650;
+    }
+
+    .btn.sage:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn.subtle {
+      background: transparent;
+      border-color: var(--hairline);
+      color: var(--muted);
+    }
+
+    .btn.subtle:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Equalizer Bars */
+    .wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .wave i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.15s ease;
+    }
+
+    .wave i:nth-child(2) { height: 10px; }
+    .wave i:nth-child(3) { height: 7px; }
+    .wave i:nth-child(4) { height: 12px; }
+
+    .playing .wave i {
+      animation: pulseBar 0.72s ease-in-out infinite;
+    }
+    .playing .wave i:nth-child(2) { animation-delay: 0.12s; }
+    .playing .wave i:nth-child(3) { animation-delay: 0.24s; }
+    .playing .wave i:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes pulseBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Section Headings inside Stage */
+    .sec-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .sec-h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .type-badge {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .meaning-line {
+      margin: 0.35rem 0 0.25rem 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .clue-line {
+      margin: 0 0 1rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* Ladder Steps (Clean Pill Sequence — No Nested Cards) */
+    .ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ladder-step {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .ladder-step:hover {
+      border-color: var(--hairline-strong);
+      background: var(--raised);
+    }
+
+    .ladder-step.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .ladder-text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .ladder-step.playing .ladder-text {
+      color: var(--accent);
+    }
+
+    .ladder-role {
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* HVPT Multi-Accent List (Hairline Dividers, Clean Scannable Rows) */
+    .hvpt-list {
+      margin-top: 0.65rem;
+    }
+
+    .hvpt-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.85rem 0.25rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hvpt-row:last-child {
+      border-bottom: none;
+    }
+
+    .hvpt-play {
+      appearance: none;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .hvpt-play:hover {
+      border-color: var(--hairline-strong);
+      background: var(--raised);
+    }
+
+    .hvpt-play.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hvpt-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hvpt-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .acc-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--raised);
+      color: var(--ink);
+    }
+
+    .acc-voice {
+      font-size: 0.76rem;
+      color: var(--dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hvpt-sent {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.48;
+      color: var(--ink);
+      text-wrap: pretty;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .hvpt-sent mark {
+      background: transparent;
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      text-underline-offset: 4px;
+    }
+
+    .hvpt-sent.masked {
+      filter: blur(7px);
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    .peek-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .peek-btn:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Final Check Section */
+    .blind-box {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      margin: 0.65rem 0 1rem 0;
+    }
+
+    .blind-cover {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .final-revealed-text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 0 0 0.3rem 0;
+      color: var(--ink);
+    }
+
+    .final-revealed-meaning {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Skeleton & Empty States */
+    .skel-line {
+      height: 16px;
+      border-radius: 8px;
+      background: var(--raised);
+      margin-bottom: 0.65rem;
+      animation: pulseSkel 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSkel {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.9; }
+    }
+
+    .empty-state {
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.125rem;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .empty-state p {
+      margin: 0 auto 1.15rem auto;
+      max-width: 44ch;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-wrap: pretty;
+    }
+
+    /* Mobile Thumb Dock */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--bg-rail) 94%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--hairline);
+      padding: 0.55rem max(0.85rem, env(safe-area-inset-right, 0px)) max(0.6rem, env(safe-area-inset-bottom, 0px)) max(0.85rem, env(safe-area-inset-left, 0px));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-dock { display: none; }
+    }
+
+    /* Native Modals (<dialog>) */
+    dialog {
+      border: 1px solid var(--hairline-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-modal);
+      padding: 0;
+      width: min(92vw, 460px);
+      max-height: 88dvh;
+      overflow: auto;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 9, 8, 0.65);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-inner {
+      padding: 1.25rem;
+    }
+
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dlg-head h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 650;
+    }
+
+    .dlg-close {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--raised);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-pad {
+      display: grid;
+      place-items: center;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 0.85rem;
+      margin: 0.75rem auto;
+      width: fit-content;
+    }
+
+    .qr-pad svg {
+      display: block;
+      width: 196px;
+      height: 196px;
+    }
+
+    .url-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .url-box code {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+      color: var(--accent);
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .input-box, .textarea-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .notice-inline {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      margin-bottom: 0.85rem;
+      text-wrap: pretty;
+    }
+
+    .status-toast {
+      position: fixed;
+      top: calc(4.25rem + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: var(--raised);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 550;
+      box-shadow: var(--shadow-modal);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .status-toast.show { opacity: 1; }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 8px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="9" x2="4" y2="15"></line>
+            <line x1="9" y1="5" x2="9" y2="19"></line>
+            <line x1="14" y1="3" x2="14" y2="21"></line>
+            <line x1="19" y1="7" x2="19" y2="17"></line>
+          </svg>
+        </span>
+        <h1 class="brand-title">Listening Clinic</h1>
+        <span class="progress-pill tabular" id="progress-pill">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="progress-txt">0/0</span><span class="progress-suffix">&nbsp;đã thông</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-publish-phone" aria-label="Đẩy bài tối nay lên iPhone" title="Đóng gói bài hôm nay lên iPhone (học cả khi tắt laptop)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4"></path><polyline points="7 9 12 4 17 9"></polyline><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path>
+          </svg>
+          <span class="btn-lbl" id="lbl-publish-phone">Đẩy iPhone</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-cloud-sync" style="display:none;" aria-label="Tải gói mới nhất" title="Tải gói mới nhất từ Laptop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span class="btn-lbl">Cập nhật</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-custom" aria-label="Nhập câu bất kỳ" title="Nhập câu bất kỳ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="btn-lbl">Thêm câu</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-phone" aria-label="Mở trên iPhone" title="Mã QR & Link cố định cho iPhone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span class="btn-lbl">iPhone</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Cài đặt" title="Cài đặt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 0 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="queue-rail" aria-label="Danh sách câu cần gỡ kẹt">
+      <div class="filter-row">
+        <div class="seg-group" role="group" aria-label="Khoảng thời gian">
+          <button type="button" class="seg-btn active" data-win="today">Hôm nay</button>
+          <button type="button" class="seg-btn" data-win="7d">7 ngày</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Số lần bấm phím 1">
+          <button type="button" class="seg-btn active" data-min="3">≥3 lần</button>
+          <button type="button" class="seg-btn" data-min="2">≥2 lần</button>
+        </div>
+      </div>
+      <div class="queue-list" id="queue-list"></div>
+      <details class="q-done-details" id="done-details" style="display:none;">
+        <summary><span id="done-summary-txt">Đã thông hôm nay</span></summary>
+        <div class="queue-list" id="done-list"></div>
+      </details>
+    </aside>
+
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+
+  <nav class="mobile-dock" id="mobile-dock" aria-label="Điều khiển nhanh trên điện thoại">
+    <button type="button" class="btn" id="mob-play">Phát tiếp</button>
+    <button type="button" class="btn subtle" id="mob-blind">Mù / Chữ</button>
+    <button type="button" class="btn sage" id="mob-resolve">Thông tai</button>
+  </nav>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dialog 1: iPhone Offline Cloud App + Wi-Fi Fallback -->
+  <dialog id="dlg-phone" closedby="any" aria-labelledby="dlg-phone-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="dlg-phone-title">Học trên iPhone (Tắt laptop vẫn dùng)</h1>
+        <form method="dialog"><button class="dlg-close" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></form>
+      </div>
+      <div class="notice-inline" id="phone-sync-status">Đang kiểm tra gói bài tối nay...</div>
+      <div class="controls-row" style="margin-bottom:0.85rem;">
+        <button type="button" class="btn primary" id="btn-dlg-publish" style="width:100%;">Đẩy gói tối nay lên iPhone</button>
+      </div>
+      <p style="margin:0 0 0.45rem 0; color:var(--muted); font-size:0.84rem;">
+        Quét mã QR bằng Camera trên iPhone, sau đó bấm <strong>Chia sẻ</strong> &rarr; <strong>Thêm vào Màn hình chính</strong> (chỉ cài 1 lần):
+      </p>
+      <div class="qr-pad" id="qr-pad"></div>
+      <div class="url-box">
+        <code id="pages-url-code">https://quachgiahuy-web.github.io/listening-clinic/</code>
+        <button type="button" class="btn subtle" id="btn-copy-pages" style="padding:0.35rem 0.65rem; min-block-size:32px; font-size:0.8rem;">Chép</button>
+      </div>
+      <details style="margin-top:0.5rem;">
+        <summary style="font-size:0.8rem; color:var(--muted); cursor:pointer;">Hoặc học qua Wi-Fi nội bộ khi laptop đang mở</summary>
+        <div class="url-box" style="margin-top:0.5rem;">
+          <code id="lan-url-code">http://192.168.1.180:8788/clinic</code>
+          <button type="button" class="btn subtle" id="btn-copy-lan" style="padding:0.35rem 0.65rem; min-block-size:32px; font-size:0.8rem;">Chép</button>
+        </div>
+        <p style="margin:0; font-size:0.78rem; color:var(--dim);">Nếu iPhone chưa vào được link nội bộ, chạy file <code>D:\AnkiTTSHub\allow-phone-lan.bat</code> 1 lần.</p>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Dialog 2: Custom Sentence -->
+  <dialog id="dlg-custom" closedby="any" aria-labelledby="dlg-custom-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="dlg-custom-title">Mổ xẻ một câu bất kỳ</h1>
+        <form method="dialog"><button class="dlg-close" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></form>
+      </div>
+      <label class="field-lbl" for="custom-sent">Câu tiếng Anh bạn vừa nghe trượt</label>
+      <textarea class="textarea-box" id="custom-sent" rows="3" placeholder="Ví dụ: The quarterly regional facility maintenance budget has been cut by ten percent."></textarea>
+      <label class="field-lbl" for="custom-chunk">Cụm bị kẹt (để trống nếu muốn AI tự chọn)</label>
+      <input class="input-box" id="custom-chunk" placeholder="Ví dụ: regional facility maintenance budget" />
+      <div class="controls-row" style="justify-content:flex-end;">
+        <form method="dialog"><button class="btn subtle">Hủy</button></form>
+        <button type="button" class="btn primary" id="btn-run-custom">Mổ xẻ ngay</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 3: Settings -->
+  <dialog id="dlg-settings" closedby="any" aria-labelledby="dlg-settings-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="dlg-settings-title">Cài đặt Phòng khám</h1>
+        <form method="dialog"><button class="dlg-close" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></form>
+      </div>
+      <div class="notice-inline" id="cfg-status-box">Đang kiểm tra trạng thái Gemini Key & giọng đọc...</div>
+      <label class="field-lbl" for="cfg-keys-input">Cập nhật Gemini API Key (mỗi dòng 1 key — tự động đồng bộ nếu bạn dùng Extension)</label>
+      <textarea class="textarea-box" id="cfg-keys-input" rows="3" placeholder="Dán key AIza... (chỉ lưu local trên máy bạn)"></textarea>
+      <div class="controls-row" style="justify-content:space-between;">
+        <button type="button" class="btn subtle" id="btn-clear-cache">Xóa cache bài đã mổ xẻ</button>
+        <button type="button" class="btn primary" id="btn-save-keys">Lưu Key</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Polyfill light-dismiss for <dialog closedby="any"> when absent (Safari)
+      if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const d of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOut = false;
+          d.addEventListener('pointerdown', (e) => { pressedOut = outside(e, d); });
+          d.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, d)) d.close(); });
+        }
+      }
+
+      const IS_CLOUD = !/^https?:\/\/(127\.0\.0\.1|localhost|192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/i.test(location.origin);
+      if (IS_CLOUD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        window: localStorage.getItem('clinic_window') || 'today',
+        minAgain: Number(localStorage.getItem('clinic_min_again') || 3),
+        speed: Number(localStorage.getItem('clinic_speed') || 1.0),
+        blindAll: false,
+        blindOriginal: false,
+        queue: null,
+        activeItem: null,
+        tokens: [],
+        selStart: -1,
+        selEnd: -1,
+        dissection: null,
+        loadingDissect: false,
+        finalRevealed: false,
+        hvptUnmasked: new Set(),
+        pinnedVoices: [],
+        network: null,
+        phoneSync: null,
+        config: null,
+        publishing: false,
+        cloudPack: null,
+      };
+
+      if (IS_CLOUD) {
+        ['btn-custom', 'btn-phone', 'btn-settings', 'btn-publish-phone'].forEach((id) => {
+          const el = $(id);
+          if (el) el.style.display = 'none';
+        });
+        const syncBtn = $('btn-cloud-sync');
+        if (syncBtn) syncBtn.style.display = 'inline-flex';
+        const filterRow = document.querySelector('.filter-row');
+        if (filterRow) filterRow.style.display = 'none';
+      }
+
+      // ---------------------------------------------------------------------
+      // Web Audio + Fallback Playback (Seamless across iOS Safari & Desktop)
+      // ---------------------------------------------------------------------
+      let audioCtx = null;
+      let activeSource = null;
+      let activeHtmlAudio = null;
+      let playSeq = 0;
+      let activePlayingId = '';
+      let activeWaitResolve = null;
+      const audioBlobCache = new Map(); // key -> ArrayBuffer
+      const audioInflight = new Map();
+
+      function ensureAudioCtx() {
+        if (!audioCtx || audioCtx.state === 'closed') {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function stopAudio() {
+        playSeq += 1;
+        if (activeWaitResolve) {
+          const fn = activeWaitResolve;
+          activeWaitResolve = null;
+          fn();
+        }
+        if (activeSource) {
+          try { activeSource.stop(); } catch {}
+          activeSource = null;
+        }
+        if (activeHtmlAudio) {
+          try { activeHtmlAudio.pause(); activeHtmlAudio.src = ''; } catch {}
+          activeHtmlAudio = null;
+        }
+        setPlayingHighlight('');
+      }
+
+      function setPlayingHighlight(id) {
+        activePlayingId = id;
+        document.querySelectorAll('[data-play-id]').forEach((el) => {
+          el.classList.toggle('playing', Boolean(id && el.dataset.playId === id));
+        });
+        const mobPlay = $('mob-play');
+        if (mobPlay) mobPlay.textContent = id ? 'Dừng phát' : 'Phát tiếp';
+      }
+
+      async function fetchAudioBuffer(spec) {
+        if (spec.cloudAudio) {
+          const key = `cloud|${spec.cloudAudio}`;
+          if (audioBlobCache.has(key)) return audioBlobCache.get(key);
+          if (audioInflight.has(key)) return audioInflight.get(key);
+          const p = fetch(`./${spec.cloudAudio}`)
+            .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('Audio miss'))))
+            .then((ab) => {
+              audioBlobCache.set(key, ab);
+              return ab;
+            })
+            .finally(() => audioInflight.delete(key));
+          audioInflight.set(key, p);
+          return p;
+        }
+        if (spec.mediaFile) {
+          const key = `media|${spec.mediaFile}`;
+          if (audioBlobCache.has(key)) return audioBlobCache.get(key);
+          if (audioInflight.has(key)) return audioInflight.get(key);
+          const p = fetch(`/v1/clinic/media/${encodeURIComponent(spec.mediaFile)}`)
+            .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('Media miss'))))
+            .then((ab) => {
+              audioBlobCache.set(key, ab);
+              return ab;
+            })
+            .finally(() => audioInflight.delete(key));
+          audioInflight.set(key, p);
+          return p;
+        }
+
+        const primary = state.pinnedVoices[0] || { engine: 'pocket', voice: 'michael', accent: 'US' };
+        const engine = spec.engine || primary.engine;
+        const voice = spec.voice || primary.voice;
+        const speed = Number(spec.speed || state.speed || 1.0);
+        const text = String(spec.text || '').trim();
+        const key = `${engine}|${voice}|${speed.toFixed(2)}|${text}`;
+        if (audioBlobCache.has(key)) return audioBlobCache.get(key);
+        if (audioInflight.has(key)) return audioInflight.get(key);
+
+        const p = fetch('/v1/audio/speech', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: engine,
+            voice,
+            input: text,
+            speed,
+            response_format: 'mp3',
+            priority: spec.priority || 'preview',
+          }),
+        })
+          .then((r) => (r.status === 200 ? r.arrayBuffer() : Promise.reject(new Error(`HTTP ${r.status}`))))
+          .then((ab) => {
+            if (ab.byteLength > 100) audioBlobCache.set(key, ab);
+            return ab;
+          })
+          .finally(() => audioInflight.delete(key));
+        audioInflight.set(key, p);
+        return p;
+      }
+
+      async function playArrayBuffer(ab, seqGuard, applyClientSpeed = false) {
+        if (seqGuard !== playSeq) return;
+        const rate = applyClientSpeed ? Math.max(0.7, Math.min(1.4, Number(state.speed) || 1.0)) : 1.0;
+        const ctx = ensureAudioCtx();
+        if (ctx) {
+          try {
+            const copy = ab.slice(0);
+            const decoded = await ctx.decodeAudioData(copy);
+            if (seqGuard !== playSeq) return;
+            await new Promise((resolve) => {
+              const src = ctx.createBufferSource();
+              src.buffer = decoded;
+              if (Math.abs(rate - 1.0) > 0.01) src.playbackRate.value = rate;
+              if (!activeWaitResolve && seqGuard !== playSeq) { resolve(); return; }
+              src.connect(ctx.destination);
+              activeSource = src;
+              const done = () => {
+                if (activeSource === src) activeSource = null;
+                if (activeWaitResolve === done) activeWaitResolve = null;
+                resolve();
+              };
+              activeWaitResolve = done;
+              src.onended = done;
+              src.start(0);
+            });
+            return;
+          } catch {}
+        }
+
+        // Clean fallback via HTMLAudioElement
+        const blob = new Blob([ab], { type: 'audio/mpeg' });
+        const url = URL.createObjectURL(blob);
+        await new Promise((resolve) => {
+          const audio = new Audio(url);
+          if (Math.abs(rate - 1.0) > 0.01) audio.playbackRate = rate;
+          activeHtmlAudio = audio;
+          const done = () => {
+            if (activeHtmlAudio === audio) activeHtmlAudio = null;
+            if (activeWaitResolve === done) activeWaitResolve = null;
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          activeWaitResolve = done;
+          audio.onended = done;
+          audio.onerror = done;
+          audio.play().catch(done);
+        });
+      }
+
+      async function playSingle(spec, highlightId) {
+        ensureAudioCtx();
+        if (activePlayingId === highlightId) {
+          stopAudio();
+          return;
+        }
+        stopAudio();
+        const mySeq = playSeq;
+        setPlayingHighlight(highlightId);
+        try {
+          const ab = await fetchAudioBuffer({ ...spec, priority: 'preview' });
+          if (mySeq !== playSeq) return;
+          await playArrayBuffer(ab, mySeq, Boolean(spec.cloudAudio || spec.mediaFile));
+        } catch (err) {
+          if (mySeq === playSeq) showToast('Không phát được âm thanh, kiểm tra Local TTS Hub');
+        } finally {
+          if (mySeq === playSeq) setPlayingHighlight('');
+        }
+      }
+
+      async function playSequence(items, groupId) {
+        ensureAudioCtx();
+        if (activePlayingId === groupId) {
+          stopAudio();
+          return;
+        }
+        stopAudio();
+        const mySeq = playSeq;
+        for (let i = 0; i < items.length; i++) {
+          if (mySeq !== playSeq) return;
+          const it = items[i];
+          setPlayingHighlight(it.highlightId || groupId);
+          try {
+            const ab = await fetchAudioBuffer({ ...it, priority: 'preview' });
+            if (mySeq !== playSeq) return;
+            await playArrayBuffer(ab, mySeq, Boolean(it.cloudAudio || it.mediaFile));
+            if (mySeq !== playSeq) return;
+            if (i < items.length - 1) {
+              await new Promise((r) => setTimeout(r, 320));
+            }
+          } catch {}
+        }
+        if (mySeq === playSeq) setPlayingHighlight('');
+      }
+
+      let prefetchToken = 0;
+      async function prefetchDissectionAudio(item, dis) {
+        const tok = ++prefetchToken;
+        const specs = [];
+        if (item.cloudOrigAudio) specs.push({ cloudAudio: item.cloudOrigAudio });
+        else if (item.audio_file) specs.push({ mediaFile: item.audio_file });
+        else specs.push({ text: item.sentence, priority: 'prefetch' });
+
+        (dis.ladder || []).forEach((s) => specs.push(s.audio ? { cloudAudio: s.audio } : { text: s.text, priority: 'prefetch' }));
+        (dis.hvpt || []).forEach((h) => specs.push(h.audio ? { cloudAudio: h.audio, engine: 'edge' } : { text: h.text, engine: h.engine, voice: h.voice, priority: 'prefetch' }));
+        if (dis.final_check?.text) specs.push(dis.final_check.audio ? { cloudAudio: dis.final_check.audio } : { text: dis.final_check.text, priority: 'prefetch' });
+
+        // Cloud edge / static MP3s fire in parallel without blocking local compute locks
+        const edgeSpecs = specs.filter((s) => s.engine === 'edge' || s.cloudAudio);
+        const localSpecs = specs.filter((s) => s.engine !== 'edge' && !s.cloudAudio);
+        edgeSpecs.forEach((s) => fetchAudioBuffer(s).catch(() => null));
+        for (const s of localSpecs) {
+          if (tok !== prefetchToken) break;
+          await fetchAudioBuffer(s).catch(() => null);
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // Theme, Toast, Helpers
+      // ---------------------------------------------------------------------
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function applyTheme(next) {
+        if (next) localStorage.setItem('clinic_theme', next);
+        const saved = localStorage.getItem('clinic_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+      }
+      applyTheme();
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function highlightChunk(sentence, chunk) {
+        const s = String(sentence || '');
+        const c = String(chunk || '').trim();
+        if (!c) return esc(s);
+        const idx = s.toLowerCase().indexOf(c.toLowerCase());
+        if (idx < 0) return esc(s);
+        return `${esc(s.slice(0, idx))}<mark>${esc(s.slice(idx, idx + c.length))}</mark>${esc(s.slice(idx + c.length))}`;
+      }
+
+      function tokenizeSentence(sentence) {
+        return String(sentence || '').trim().split(/\s+/).filter(Boolean);
+      }
+
+      function computeSelectedChunk() {
+        if (state.selStart < 0 || state.selEnd < 0 || !state.tokens.length) return '';
+        const lo = Math.max(0, Math.min(state.selStart, state.selEnd));
+        const hi = Math.min(state.tokens.length - 1, Math.max(state.selStart, state.selEnd));
+        const slice = state.tokens.slice(lo, hi + 1).join(' ');
+        return slice.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, '').trim();
+      }
+
+      function syncSelectionToChunk(chunkText) {
+        if (!chunkText || !state.tokens.length) {
+          state.selStart = -1;
+          state.selEnd = -1;
+          return;
+        }
+        const cw = chunkText.toLowerCase().split(/\s+/).map((w) => w.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, ''));
+        const tw = state.tokens.map((w) => w.toLowerCase().replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, ''));
+        for (let i = 0; i <= tw.length - cw.length; i++) {
+          let match = true;
+          for (let j = 0; j < cw.length; j++) {
+            if (tw[i + j] !== cw[j]) { match = false; break; }
+          }
+          if (match) {
+            state.selStart = i;
+            state.selEnd = i + cw.length - 1;
+            return;
+          }
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // Data Loading & Dissection
+      // ---------------------------------------------------------------------
+      function getCloudResolvedSet(dateKey) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(`clinic_cloud_done_${dateKey}`) || '[]');
+          return new Set(Array.isArray(raw) ? raw.map(Number) : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function setCloudResolved(dateKey, cid, resolved) {
+        const s = getCloudResolvedSet(dateKey);
+        if (resolved) s.add(Number(cid));
+        else s.delete(Number(cid));
+        try {
+          localStorage.setItem(`clinic_cloud_done_${dateKey}`, JSON.stringify(Array.from(s)));
+        } catch {}
+        return s.size;
+      }
+
+      async function loadQueue(preserveCid = null) {
+        if (IS_CLOUD) {
+          let pack = state.cloudPack;
+          if (!pack || preserveCid === '__reload__') {
+            const res = await fetch(`./tonight/pack.json?t=${Date.now()}`, { cache: 'no-store' });
+            pack = await res.json();
+            state.cloudPack = pack;
+          }
+          const doneSet = getCloudResolvedSet(pack.date_key || 'today');
+          const mapped = (pack.items || []).map((x) => ({
+            cid: Number(x.cid),
+            again_count: Number(x.again_count || 0),
+            deck_name: x.deck_name || '',
+            deck_short: x.deck_short || '',
+            sentence: x.sentence || '',
+            focus_term: x.focus_term || '',
+            meaning: '',
+            audio_file: '',
+            cloudOrigAudio: x.orig_audio || '',
+            cached_dissection: Boolean(x.dissection),
+            cached_chunk: x.dissection?.chunk || '',
+            cloudDissection: x.dissection || null,
+            resolved_today: doneSet.has(Number(x.cid)),
+          }));
+          const active = mapped.filter((m) => !m.resolved_today);
+          const resolved = mapped.filter((m) => m.resolved_today);
+          state.queue = {
+            ok: true,
+            date_key: pack.date_key,
+            updated_label: pack.updated_label,
+            active_items: active,
+            resolved_items: resolved,
+            resolved_today_count: resolved.length,
+          };
+          updateHeaderProgress();
+          renderQueueRail();
+          const curId = typeof preserveCid === 'number' ? preserveCid : null;
+          let next = curId ? mapped.find((x) => x.cid === curId) : null;
+          if (!next) next = active[0] || null;
+          if (next) await selectItem(next, true);
+          else {
+            state.activeItem = null;
+            state.dissection = null;
+            renderEmptyStage();
+          }
+          return;
+        }
+
+        const res = await fetch(`/v1/clinic/queue?window=${encodeURIComponent(state.window)}&min_again=${state.minAgain}&limit=10`);
+        const data = await res.json();
+        state.queue = data;
+        state.pinnedVoices = data.pinned_voices || [];
+        state.network = data.network || null;
+        state.phoneSync = data.phone_sync || null;
+        state.config = data.config || null;
+
+        updateHeaderProgress();
+        renderQueueRail();
+        updatePhoneDialog();
+        updateSettingsDialog();
+
+        const active = data.active_items || [];
+        const all = [...active, ...(data.resolved_items || [])];
+        let next = preserveCid ? all.find((x) => x.cid === preserveCid) : null;
+        if (!next) next = active[0] || null;
+        if (next) {
+          await selectItem(next, true);
+        } else {
+          state.activeItem = null;
+          state.dissection = null;
+          renderEmptyStage();
+        }
+      }
+
+      function updateHeaderProgress() {
+        const q = state.queue || {};
+        const done = Number(q.resolved_today_count || 0);
+        const rem = (q.active_items || []).length;
+        $('progress-txt').textContent = rem > 0 ? `${done}/${done + rem}` : `${done}`;
+      }
+
+      function renderQueueRail() {
+        const q = state.queue || {};
+        const active = q.active_items || [];
+        const resolved = q.resolved_items || [];
+
+        const listEl = $('queue-list');
+        const cloudBanner = IS_CLOUD && q.updated_label
+          ? `<div style="font-size:0.76rem; color:var(--dim); padding:0 0.25rem 0.45rem 0.25rem; width:100%;">Gói đồng bộ lúc ${esc(q.updated_label)}</div>`
+          : '';
+        if (!active.length) {
+          listEl.innerHTML = `${cloudBanner}<div style="font-size:0.82rem; color:var(--muted); padding:0.4rem 0.25rem;">${IS_CLOUD ? 'Bạn đã thông hết gói tối nay.' : 'Không còn câu kẹt trong bộ lọc này.'}</div>`;
+        } else {
+          listEl.innerHTML = cloudBanner + active.map((it) => `
+            <button type="button" class="q-item ${state.activeItem?.cid === it.cid ? 'active' : ''}" data-cid="${it.cid}">
+              <div class="q-item-top">
+                <span class="q-deck">${esc(it.deck_short)}</span>
+                <span class="q-again tabular">×${it.again_count}</span>
+              </div>
+              <div class="q-focus">${esc(it.cached_chunk || it.focus_term || it.sentence)}</div>
+            </button>
+          `).join('');
+        }
+
+        const doneDetails = $('done-details');
+        const doneList = $('done-list');
+        if (resolved.length) {
+          doneDetails.style.display = 'block';
+          $('done-summary-txt').textContent = `Đã thông hôm nay (${resolved.length})`;
+          doneList.innerHTML = resolved.map((it) => `
+            <button type="button" class="q-item resolved ${state.activeItem?.cid === it.cid ? 'active' : ''}" data-cid="${it.cid}">
+              <div class="q-item-top">
+                <span class="q-deck">${esc(it.deck_short)}</span>
+                <span class="tabular" style="color:var(--sage);">Đã thông</span>
+              </div>
+              <div class="q-focus">${esc(it.cached_chunk || it.focus_term || it.sentence)}</div>
+            </button>
+          `).join('');
+        } else {
+          doneDetails.style.display = 'none';
+        }
+
+        document.querySelectorAll('.q-item[data-cid]').forEach((btn) => {
+          btn.onclick = () => {
+            const cid = Number(btn.dataset.cid);
+            const found = [...active, ...resolved].find((x) => x.cid === cid);
+            if (found) selectItem(found, false);
+          };
+        });
+      }
+
+      async function selectItem(item, fromInitial = false) {
+        stopAudio();
+        state.activeItem = item;
+        state.tokens = tokenizeSentence(item.sentence);
+        state.selStart = -1;
+        state.selEnd = -1;
+        state.dissection = null;
+        state.finalRevealed = false;
+        state.hvptUnmasked = new Set();
+        renderQueueRail();
+        await runDissection({ chunk: item.cached_chunk || '', forceFresh: false, auto: true });
+        if (!fromInitial && window.innerWidth < 960) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      async function runDissection({ chunk = '', forceFresh = false, auto = false } = {}) {
+        if (!state.activeItem) return;
+        if (IS_CLOUD || state.activeItem.cloudDissection) {
+          const dis = state.activeItem.cloudDissection;
+          state.dissection = dis;
+          if (dis) {
+            syncSelectionToChunk(dis.chunk);
+            prefetchDissectionAudio(state.activeItem, dis);
+          }
+          renderStage();
+          return;
+        }
+        state.loadingDissect = true;
+        renderStage();
+        try {
+          const res = await fetch('/v1/clinic/dissect', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              cid: state.activeItem.cid,
+              sentence: state.activeItem.sentence,
+              chunk,
+              focus_term: state.activeItem.focus_term,
+              meaning: state.activeItem.meaning,
+              force_fresh: forceFresh,
+            }),
+          });
+          const dis = await res.json();
+          state.dissection = dis;
+          syncSelectionToChunk(dis.chunk);
+          prefetchDissectionAudio(state.activeItem, dis);
+        } catch {
+          showToast('Không phân tích được câu này, thử lại sau');
+        } finally {
+          state.loadingDissect = false;
+          renderStage();
+        }
+      }
+
+      function renderEmptyStage() {
+        const q = state.queue || {};
+        const stage = $('stage');
+        const hasTodayResolved = Number(q.resolved_today_count || 0) > 0;
+        stage.innerHTML = `
+          <div class="empty-state">
+            <h2>${hasTodayResolved ? 'Tai bạn đã thông hết các câu kẹt hôm nay' : 'Chưa có câu nào bấm phím 1 quá mức'}</h2>
+            <p>${IS_CLOUD
+              ? 'Bạn đã hoàn thành toàn bộ các câu trong gói tối nay trên iPhone. Sáng mai hãy học Anki tiếp rồi bấm "Đẩy iPhone" trên laptop.'
+              : hasTodayResolved
+                ? 'Bộ lọc hiện tại đã sạch bóng. Bạn có thể nghỉ ngơi hoặc mở rộng bộ lọc sang ≥2 lần / 7 ngày để kiểm tra thêm.'
+                : 'Hôm nay chưa ghi nhận câu nào bấm lại ≥' + state.minAgain + ' lần trong Anki. Bạn có thể chuyển bộ lọc hoặc dán bất kỳ câu nào vừa thấy khó nghe.'}</p>
+            ${IS_CLOUD ? `
+              <div class="controls-row" style="justify-content:center;">
+                <button type="button" class="btn" id="emp-cloud-refresh">Kiểm tra gói mới</button>
+              </div>
+            ` : `
+              <div class="controls-row" style="justify-content:center;">
+                <button type="button" class="btn" id="emp-2x">Xem câu ≥2 lần</button>
+                <button type="button" class="btn" id="emp-7d">Mở rộng 7 ngày</button>
+                <button type="button" class="btn primary" id="emp-custom">Nhập câu bất kỳ</button>
+              </div>
+            `}
+          </div>
+        `;
+        if (IS_CLOUD) {
+          $('emp-cloud-refresh').onclick = () => loadQueue('__reload__');
+        } else {
+          $('emp-2x').onclick = () => setFilter({ minAgain: 2 });
+          $('emp-7d').onclick = () => setFilter({ window: '7d' });
+          $('emp-custom').onclick = () => $('dlg-custom').showModal();
+        }
+      }
+
+      function renderStage() {
+        const it = state.activeItem;
+        if (!it) { renderEmptyStage(); return; }
+        const dis = state.dissection;
+        const selectedChunk = computeSelectedChunk();
+        const isResolved = Boolean(it.resolved_today);
+        const hvpt = dis?.hvpt || [];
+        const ladder = dis?.ladder || [];
+
+        const stage = $('stage');
+        stage.innerHTML = `
+          <article class="stage-block">
+            <div class="stage-head-row">
+              <span class="deck-crumb">
+                <span>${esc(it.deck_name)}</span>
+                ${it.again_count > 0 ? `<span class="count-tag tabular">Bấm 1 ×${it.again_count}</span>` : ''}
+              </span>
+              <div class="seg-group" role="group" aria-label="Tốc độ đọc">
+                ${[0.85, 1.0, 1.15].map((sp) => `<button type="button" class="seg-btn ${Math.abs(state.speed - sp) < 0.02 ? 'active' : ''}" data-speed="${sp}">${sp}×</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="sentence-canvas ${state.blindOriginal ? 'blind-text' : ''}" id="sent-canvas">
+              ${state.tokens.map((tok, i) => {
+                const inSel = state.selStart >= 0 && i >= Math.min(state.selStart, state.selEnd) && i <= Math.max(state.selStart, state.selEnd);
+                return `<button type="button" class="word-tok ${inSel ? 'selected' : ''}" data-idx="${i}">${esc(tok)}</button>`;
+              }).join('')}
+            </div>
+
+            <p class="tap-hint">${selectedChunk ? `Đang khoanh cụm: <strong>${esc(selectedChunk)}</strong> (chạm từ khác để kéo vùng chọn)` : 'Chạm vào 1 từ hoặc 2 đầu cụm bạn nghe trượt để phẫu thuật đúng cụm đó.'}</p>
+
+            <div class="controls-row">
+              <button type="button" class="btn primary" id="btn-play-orig" data-play-id="orig">
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>Nghe câu gốc</span>
+              </button>
+              <button type="button" class="btn" id="btn-toggle-orig">${state.blindOriginal ? 'Hiện chữ câu gốc' : 'Nghe mù câu gốc'}</button>
+              ${IS_CLOUD ? '' : `<button type="button" class="btn subtle" id="btn-dissect-sel" ${state.loadingDissect ? 'disabled' : ''}>${state.loadingDissect ? 'Đang mổ xẻ...' : (selectedChunk ? 'Mổ xẻ cụm đang chọn' : 'Tự bắt cụm khó')}</button>`}
+            </div>
+          </article>
+
+          ${state.loadingDissect ? `
+            <article class="stage-block">
+              <div class="skel-line" style="width:38%;"></div>
+              <div class="skel-line" style="width:82%;"></div>
+              <div class="skel-line" style="width:65%;"></div>
+            </article>
+          ` : dis ? `
+            <article class="stage-block">
+              <div class="sec-title-row">
+                <h2 class="sec-h2">Bóc lớp cụm trượt</h2>
+                <span class="type-badge">${esc(dis.chunk_type_vi)}</span>
+              </div>
+              <p class="meaning-line">${esc(dis.simple_meaning)}</p>
+              <p class="clue-line">${esc(dis.sound_clue)}</p>
+              <div class="ladder-wrap">
+                ${ladder.map((st, idx) => `
+                  <button type="button" class="ladder-step" data-lad-idx="${idx}" data-play-id="lad-${idx}">
+                    <span class="ladder-text">${esc(st.text)}</span>
+                    <span class="ladder-role">${esc(st.role)}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="controls-row">
+                <button type="button" class="btn" id="btn-play-ladder" data-play-id="lad-all">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span>Phát cả thang dần</span>
+                </button>
+                ${dis.source === 'offline_fallback' ? `<span style="font-size:0.78rem; color:var(--dim);">Đang chạy chế độ ngoại tuyến (chưa có Gemini Key)</span>` : ''}
+              </div>
+            </article>
+
+            <article class="stage-block">
+              <div class="sec-title-row">
+                <h2 class="sec-h2">Phá học vẹt · 3 câu ngắn đa giọng</h2>
+                <button type="button" class="btn subtle" id="btn-toggle-hvpt-blind" style="padding:0.35rem 0.7rem; font-size:0.8rem;">
+                  ${state.blindAll ? 'Hiện hết chữ' : 'Ẩn hết chữ (Nghe mù)'}
+                </button>
+              </div>
+              <div class="hvpt-list">
+                ${hvpt.map((h, i) => {
+                  const masked = state.blindAll && !state.hvptUnmasked.has(i);
+                  return `
+                    <div class="hvpt-row">
+                      <button type="button" class="hvpt-play" data-hvpt-idx="${i}" data-play-id="hvpt-${i}" aria-label="Nghe câu ${i + 1} giọng ${esc(h.accent)}">
+                        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      </button>
+                      <div class="hvpt-body">
+                        <div class="hvpt-meta">
+                          <span class="acc-tag">${esc(h.accent)}</span>
+                          <span class="acc-voice">${esc(h.engine)} · ${esc(h.voice)}</span>
+                        </div>
+                        <p class="hvpt-sent ${masked ? 'masked' : ''}">${highlightChunk(h.text, dis.chunk)}</p>
+                      </div>
+                      ${state.blindAll ? `<button type="button" class="peek-btn" data-peek-idx="${i}">${masked ? 'Xem' : 'Ẩn'}</button>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="controls-row" style="margin-top:0.75rem;">
+                <button type="button" class="btn" id="btn-play-hvpt-all" data-play-id="hvpt-all">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span>Nghe liền 3 giọng</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="stage-block">
+              <div class="sec-title-row">
+                <h2 class="sec-h2">Chốt thông tai</h2>
+                <button type="button" class="btn subtle" id="btn-reveal-final" style="padding:0.35rem 0.7rem; font-size:0.8rem;">
+                  ${state.finalRevealed ? 'Ẩn chữ câu chốt' : 'Xem chữ đối chiếu'}
+                </button>
+              </div>
+              <div class="blind-box">
+                ${state.finalRevealed
+                  ? `<p class="final-revealed-text">${highlightChunk(dis.final_check?.text || '', dis.chunk)}</p>
+                     <p class="final-revealed-meaning">${esc(dis.final_check?.meaning || '')}</p>`
+                  : `<p class="blind-cover">Nhắm mắt nghe mù câu kiểm tra cuối — nắm được trọn ý là não đã khóa xong cụm này.</p>`}
+              </div>
+              <div class="controls-row">
+                <button type="button" class="btn" id="btn-play-final" data-play-id="final">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span>Nghe mù câu chốt</span>
+                </button>
+                ${it.cid > 0 ? `
+                  <button type="button" class="btn ${isResolved ? 'subtle' : 'sage'}" id="btn-resolve-card">
+                    ${isResolved ? 'Đánh dấu chưa thông' : 'Đã thông tai · Câu tiếp'}
+                  </button>
+                ` : ''}
+              </div>
+            </article>
+          ` : ''}
+        `;
+
+        // Bind events cleanly
+        stage.querySelectorAll('[data-speed]').forEach((b) => {
+          b.onclick = () => {
+            state.speed = Number(b.dataset.speed);
+            localStorage.setItem('clinic_speed', String(state.speed));
+            renderStage();
+          };
+        });
+
+        stage.querySelectorAll('.word-tok').forEach((tokBtn) => {
+          tokBtn.onclick = () => {
+            const idx = Number(tokBtn.dataset.idx);
+            if (state.selStart < 0 || (state.selStart !== state.selEnd)) {
+              state.selStart = idx;
+              state.selEnd = idx;
+            } else if (state.selStart === idx) {
+              state.selStart = -1;
+              state.selEnd = -1;
+            } else {
+              state.selEnd = idx;
+            }
+            renderStage();
+          };
+        });
+
+        $('btn-play-orig').onclick = () => {
+          if (it.cloudOrigAudio) playSingle({ cloudAudio: it.cloudOrigAudio }, 'orig');
+          else if (it.audio_file) playSingle({ mediaFile: it.audio_file }, 'orig');
+          else playSingle({ text: it.sentence }, 'orig');
+        };
+        $('btn-toggle-orig').onclick = () => { state.blindOriginal = !state.blindOriginal; renderStage(); };
+        const disBtn = $('btn-dissect-sel');
+        if (disBtn) disBtn.onclick = () => runDissection({ chunk: computeSelectedChunk(), forceFresh: true });
+
+        if (dis) {
+          stage.querySelectorAll('[data-lad-idx]').forEach((b) => {
+            b.onclick = () => {
+              const s = ladder[Number(b.dataset.ladIdx)];
+              if (s) playSingle(s.audio ? { cloudAudio: s.audio } : { text: s.text }, b.dataset.playId);
+            };
+          });
+          $('btn-play-ladder').onclick = () => {
+            playSequence(ladder.map((s, idx) => (s.audio ? { cloudAudio: s.audio, highlightId: `lad-${idx}` } : { text: s.text, highlightId: `lad-${idx}` })), 'lad-all');
+          };
+
+          $('btn-toggle-hvpt-blind').onclick = () => {
+            state.blindAll = !state.blindAll;
+            state.hvptUnmasked.clear();
+            renderStage();
+          };
+
+          stage.querySelectorAll('[data-hvpt-idx]').forEach((b) => {
+            b.onclick = () => {
+              const h = hvpt[Number(b.dataset.hvptIdx)];
+              if (h) playSingle(h.audio ? { cloudAudio: h.audio } : { text: h.text, engine: h.engine, voice: h.voice }, b.dataset.playId);
+            };
+          });
+
+          stage.querySelectorAll('[data-peek-idx]').forEach((b) => {
+            b.onclick = () => {
+              const idx = Number(b.dataset.peekIdx);
+              if (state.hvptUnmasked.has(idx)) state.hvptUnmasked.delete(idx);
+              else state.hvptUnmasked.add(idx);
+              renderStage();
+            };
+          });
+
+          $('btn-play-hvpt-all').onclick = () => {
+            playSequence(hvpt.map((h, i) => (h.audio ? { cloudAudio: h.audio, highlightId: `hvpt-${i}` } : { text: h.text, engine: h.engine, voice: h.voice, highlightId: `hvpt-${i}` })), 'hvpt-all');
+          };
+
+          $('btn-reveal-final').onclick = () => { state.finalRevealed = !state.finalRevealed; renderStage(); };
+          $('btn-play-final').onclick = () => {
+            const fc = dis.final_check;
+            if (fc?.audio) playSingle({ cloudAudio: fc.audio }, 'final');
+            else if (fc?.text) playSingle({ text: fc.text }, 'final');
+          };
+
+          const resolveBtn = $('btn-resolve-card');
+          if (resolveBtn) {
+            resolveBtn.onclick = () => toggleResolveActive();
+          }
+        }
+      }
+
+      async function toggleResolveActive() {
+        const it = state.activeItem;
+        if (!it || it.cid <= 0) return;
+        const nextVal = !it.resolved_today;
+        if (IS_CLOUD) {
+          setCloudResolved(state.cloudPack?.date_key || 'today', it.cid, nextVal);
+          showToast(nextVal ? 'Đã chốt thông tai — chuyển sang câu tiếp' : 'Đã đưa lại vào danh sách cần luyện');
+          await loadQueue(nextVal ? null : it.cid);
+          return;
+        }
+        await fetch('/v1/clinic/resolve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cid: it.cid,
+            resolved: nextVal,
+            chunk: state.dissection?.chunk || '',
+            chunk_type: state.dissection?.chunk_type || '',
+          }),
+        });
+        showToast(nextVal ? 'Đã chốt thông tai — chuyển sang câu tiếp' : 'Đã đưa lại vào danh sách cần luyện');
+        await loadQueue(nextVal ? null : it.cid);
+      }
+
+      async function setFilter({ window: win, minAgain } = {}) {
+        if (win) {
+          state.window = win;
+          localStorage.setItem('clinic_window', win);
+        }
+        if (minAgain) {
+          state.minAgain = minAgain;
+          localStorage.setItem('clinic_min_again', String(minAgain));
+        }
+        document.querySelectorAll('[data-win]').forEach((b) => b.classList.toggle('active', b.dataset.win === state.window));
+        document.querySelectorAll('[data-min]').forEach((b) => b.classList.toggle('active', Number(b.dataset.min) === state.minAgain));
+        await loadQueue();
+      }
+
+      function updatePhoneDialog() {
+        const net = state.network;
+        const ps = state.phoneSync;
+        if (ps) {
+          $('qr-pad').innerHTML = ps.qr_svg || (net?.qr_svg || '');
+          $('pages-url-code').textContent = ps.pages_url || '';
+          const stBox = $('phone-sync-status');
+          if (stBox) {
+            stBox.innerHTML = ps.last_sync_ts
+              ? `<strong>Đã đồng bộ lên iPhone:</strong> ${ps.card_count} câu (${ps.audio_count} file MP3 · ${ps.size_kb} KB) lúc ${esc(ps.last_sync_label)}.`
+              : `<strong>Chưa có gói nào trên iPhone.</strong> Bấm nút bên dưới để đóng gói bài hôm nay lên đám mây riêng của bạn (~15 giây).`;
+          }
+        }
+        if (net) {
+          $('lan-url-code').textContent = net.lan_url;
+        }
+      }
+
+      async function publishPackToPhone() {
+        if (IS_CLOUD || state.publishing) return;
+        state.publishing = true;
+        const topBtn = $('btn-publish-phone');
+        const topLbl = $('lbl-publish-phone');
+        const dlgBtn = $('btn-dlg-publish');
+        if (topBtn) topBtn.disabled = true;
+        if (topLbl) topLbl.textContent = 'Đang đẩy...';
+        if (dlgBtn) { dlgBtn.disabled = true; dlgBtn.textContent = 'Đang tạo MP3 4 giọng & đẩy lên iPhone...'; }
+        showToast('Đang đóng gói âm thanh 4 giọng lên iPhone...');
+        try {
+          const res = await fetch('/v1/clinic/publish-phone', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ window: state.window, min_again: state.minAgain, max_cards: 5 }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data?.ok) throw new Error(data?.detail || `HTTP ${res.status}`);
+          state.phoneSync = data;
+          updatePhoneDialog();
+          showToast(`Đã đẩy ${data.card_count} câu (${data.size_kb} KB) lên iPhone`);
+        } catch (err) {
+          showToast(`Lỗi đẩy gói: ${err?.message || 'Thử lại'}`);
+        } finally {
+          state.publishing = false;
+          if (topBtn) topBtn.disabled = false;
+          if (topLbl) topLbl.textContent = 'Đẩy iPhone';
+          if (dlgBtn) { dlgBtn.disabled = false; dlgBtn.textContent = 'Đẩy gói tối nay lên iPhone'; }
+        }
+      }
+
+      function updateSettingsDialog() {
+        const cfg = state.config || {};
+        const box = $('cfg-status-box');
+        const accents = (state.pinnedVoices || []).map((v) => `${v.accent} (${v.engine})`).join(' · ');
+        box.innerHTML = `${cfg.has_keys
+          ? `<strong>Gemini AI:</strong> Đã đồng bộ ${cfg.key_count} key (${esc((cfg.masked_keys || []).join(', '))})`
+          : `<strong>Gemini AI:</strong> Chưa có API Key — hiện đang dùng chế độ phân tích cơ bản. Mở Extension trên PC hoặc dán Key bên dưới.`}<br><span style="color:var(--dim);">Giọng xoay vòng: ${esc(accents)}</span>`;
+      }
+
+      // Wire static controls
+      document.querySelectorAll('[data-win]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.win === state.window);
+        b.onclick = () => setFilter({ window: b.dataset.win });
+      });
+      document.querySelectorAll('[data-min]').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.min) === state.minAgain);
+        b.onclick = () => setFilter({ minAgain: Number(b.dataset.min) });
+      });
+
+      $('btn-phone').onclick = () => $('dlg-phone').showModal();
+      $('btn-publish-phone').onclick = () => publishPackToPhone();
+      $('btn-dlg-publish').onclick = () => publishPackToPhone();
+      $('btn-cloud-sync').onclick = () => {
+        showToast('Đang tải gói mới nhất...');
+        loadQueue('__reload__').then(() => showToast('Đã cập nhật gói mới nhất'));
+      };
+      $('btn-custom').onclick = () => $('dlg-custom').showModal();
+      $('btn-settings').onclick = () => { updateSettingsDialog(); $('dlg-settings').showModal(); };
+      $('btn-theme').onclick = () => {
+        const curDark = getComputedStyle(document.documentElement).colorScheme.includes('dark') && document.documentElement.dataset.theme !== 'light';
+        applyTheme(curDark ? 'light' : 'dark');
+      };
+
+      $('btn-copy-pages').onclick = async () => {
+        const txt = $('pages-url-code').textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Đã chép link iPhone');
+        } catch {
+          showToast(txt);
+        }
+      };
+
+      $('btn-copy-lan').onclick = async () => {
+        const txt = $('lan-url-code').textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Đã chép đường dẫn Wi-Fi');
+        } catch {
+          showToast(txt);
+        }
+      };
+
+      $('btn-run-custom').onclick = async () => {
+        const sent = $('custom-sent').value.trim();
+        const chunk = $('custom-chunk').value.trim();
+        if (!sent) { showToast('Hãy nhập câu tiếng Anh trước'); return; }
+        $('dlg-custom').close();
+        await selectItem({
+          cid: -Date.now(),
+          deck_name: 'Câu tự thêm',
+          deck_short: 'Tự thêm',
+          again_count: 0,
+          sentence: sent,
+          focus_term: chunk,
+          meaning: '',
+          audio_file: '',
+          resolved_today: false,
+          cached_chunk: chunk,
+        }, false);
+      };
+
+      $('btn-save-keys').onclick = async () => {
+        const lines = $('cfg-keys-input').value.split(/[\r\n,]+/).map((s) => s.trim()).filter(Boolean);
+        const res = await fetch('/v1/clinic/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_keys: lines }),
+        });
+        state.config = await res.json();
+        updateSettingsDialog();
+        $('cfg-keys-input').value = '';
+        showToast(state.config.has_keys ? `Đã lưu ${state.config.key_count} Gemini Key` : 'Đã xóa danh sách Key');
+      };
+
+      $('btn-clear-cache').onclick = async () => {
+        await fetch('/v1/clinic/cache/clear', { method: 'POST' });
+        showToast('Đã xóa cache bài mổ xẻ');
+        if (state.activeItem) await runDissection({ chunk: computeSelectedChunk(), forceFresh: true });
+      };
+
+      // Mobile sticky dock actions
+      $('mob-play').onclick = () => {
+        if (activePlayingId) { stopAudio(); return; }
+        const dis = state.dissection;
+        if (!dis) {
+          if (state.activeItem?.audio_file) playSingle({ mediaFile: state.activeItem.audio_file }, 'orig');
+          else if (state.activeItem) playSingle({ text: state.activeItem.sentence }, 'orig');
+          return;
+        }
+        const ladderPlay = $('btn-play-hvpt-all') || $('btn-play-ladder');
+        ladderPlay?.click();
+      };
+      $('mob-blind').onclick = () => {
+        state.blindAll = !state.blindAll;
+        state.blindOriginal = state.blindAll;
+        state.hvptUnmasked.clear();
+        renderStage();
+      };
+      $('mob-resolve').onclick = () => toggleResolveActive();
+
+      loadQueue();
+    })();
+  </script>
+</body>
+</html>

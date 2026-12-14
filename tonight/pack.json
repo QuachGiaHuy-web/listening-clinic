@@ -1,0 +1,308 @@
+{
+  "date_key": "2026-12-14",
+  "updated_label": "22:25 · 14/12",
+  "generated_at": 1797261940,
+  "pinned_accents": [
+    "US",
+    "UK",
+    "AU",
+    "CA"
+  ],
+  "items": [
+    {
+      "cid": 1796555719000,
+      "again_count": 4,
+      "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 01_SV_Gap_Progressive",
+      "deck_short": "01_SV_Gap_Progressive",
+      "sentence": "Ms. Brooks, our compliance trainer leading mandatory workplace ethics and safety prevention workshops across every regional branch, uploaded the recorded seminar slides for night-shift employees yesterday afternoon.",
+      "focus_term": "Ms. Brooks → uploaded",
+      "orig_audio": "tonight/audio/orig_0d0e401852410ba0.mp3",
+      "dissection": {
+        "chunk": "compliance trainer",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "trainer",
+        "simple_meaning": "A person who teaches employees how to follow official company rules and laws.",
+        "sound_clue": "Stress the 'pli' in compliance and 'train' in trainer. The 'ce' in compliance sounds like a soft 's'.",
+        "ladder": [
+          {
+            "text": "trainer",
+            "role": "Core head",
+            "audio": "tonight/audio/aeea5a12bf2c213e.mp3"
+          },
+          {
+            "text": "compliance trainer",
+            "role": "Full chunk",
+            "audio": "tonight/audio/f348a3141581393c.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "The compliance trainer will lead the workshop this afternoon.",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "audio": "tonight/audio/e2b2abbeae7b078f.mp3"
+          },
+          {
+            "text": "Did you see the email from our compliance trainer?",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "audio": "tonight/audio/3fb252ed7f8495e8.mp3"
+          },
+          {
+            "text": "We've hired a new compliance trainer for the safety workshop.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "audio": "tonight/audio/7e5b902f7bc4d8c8.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "The compliance trainer uploaded the training videos for all staff members yesterday.",
+          "meaning": "The rule expert posted the training videos for everyone to see yesterday.",
+          "audio": "tonight/audio/97771bc3bc5c147f.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796895044055,
+      "again_count": 3,
+      "deck_name": "02 Dictation",
+      "deck_short": "02 Dictation",
+      "sentence": "A: I'm looking for the signed permission slip for the off-site factory visit tomorrow. B: I thought Sarah filed that form yesterday inside the blue client folder. A: Actually, I checked that folder already, and it's definitely not in there. B: In that case, let's call the client now to get another signed copy immediately.",
+      "focus_term": "permission slip",
+      "orig_audio": "tonight/audio/orig_86439ad3d332fe05.mp3",
+      "dissection": {
+        "chunk": "permission slip",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "slip",
+        "simple_meaning": "A paper document that gives official approval for someone to do something.",
+        "sound_clue": "The 'p' in 'slip' is not fully released. Focus on the smooth transition from the 'n' in permission to the 's' in slip.",
+        "ladder": [
+          {
+            "text": "slip",
+            "role": "Core head",
+            "audio": "tonight/audio/6bd59fde9b5c4f95.mp3"
+          },
+          {
+            "text": "permission slip",
+            "role": "Full chunk",
+            "audio": "tonight/audio/9e38c5f4577ea55a.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "Did you find the signed permission slip yet?",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "audio": "tonight/audio/933d144da59aab4d.mp3"
+          },
+          {
+            "text": "We've misplaced the permission slip for the trip.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "audio": "tonight/audio/751f21557a9a1355.mp3"
+          },
+          {
+            "text": "Please hand in your permission slip by noon.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "audio": "tonight/audio/14e4144d873ee645.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "Please double-check the permission slip before this afternoon's meeting.",
+          "meaning": "The speaker needs the official document to go on the planned work trip.",
+          "audio": "tonight/audio/a1917bea9e735093.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796895044052,
+      "again_count": 3,
+      "deck_name": "02 Dictation",
+      "deck_short": "02 Dictation",
+      "sentence": "The management board expressed serious concern regarding recent schedule slippage on the main project.",
+      "focus_term": "slippage",
+      "orig_audio": "tonight/audio/orig_e4012350b858b536.mp3",
+      "dissection": {
+        "chunk": "schedule slippage",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "slippage",
+        "simple_meaning": "A delay in the planned timeline of a project.",
+        "sound_clue": "Focus on the 'sli-ppage' rhythm. The stress is on 'sli', and the 'ppage' is a quick, unstressed ending.",
+        "ladder": [
+          {
+            "text": "slippage",
+            "role": "Core head",
+            "audio": "tonight/audio/f9bf33fa3cfcffa2.mp3"
+          },
+          {
+            "text": "schedule slippage",
+            "role": "Full chunk",
+            "audio": "tonight/audio/98c418c3c4030d44.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "Did you notice the schedule slippage on the report?",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "audio": "tonight/audio/c0dc1525271523d2.mp3"
+          },
+          {
+            "text": "We've had some schedule slippage due to the rain.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "audio": "tonight/audio/f26ff43cf90c01a1.mp3"
+          },
+          {
+            "text": "They aren't happy about the current schedule slippage.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "audio": "tonight/audio/fcbf2c944749c29d.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "The team lead explained that the schedule slippage will delay our final delivery date.",
+          "meaning": "The project leader said the timeline delay will push back when we finish.",
+          "audio": "tonight/audio/ee683e018fa22726.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1559931012137,
+      "again_count": 2,
+      "deck_name": "05 4000 Essential English Words / 4.Book",
+      "deck_short": "4.Book",
+      "sentence": "The oil company suspended production until it was sure the factory was safe.",
+      "focus_term": "suspend",
+      "orig_audio": "tonight/audio/orig_d192144c458e61f0.mp3",
+      "dissection": {
+        "chunk": "suspended production",
+        "chunk_type": "verb_phrase",
+        "chunk_type_vi": "Cụm động từ / Bị động",
+        "head_word": "production",
+        "simple_meaning": "To stop making things for a short time.",
+        "sound_clue": "The 'd' at the end of suspended blends into the 'p' sound of production. Focus on the rhythm: sus-PEN-ded pro-DUC-tion.",
+        "ladder": [
+          {
+            "text": "production",
+            "role": "Action anchor",
+            "audio": "tonight/audio/d3ae4ab40d375f23.mp3"
+          },
+          {
+            "text": "suspended production",
+            "role": "Full verb chunk",
+            "audio": "tonight/audio/6e6859f54327db34.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "They suspended production because of the storm.",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "audio": "tonight/audio/aa86d53578edd7b2.mp3"
+          },
+          {
+            "text": "Why have they suspended production this week?",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "audio": "tonight/audio/98f832f3e4521f01.mp3"
+          },
+          {
+            "text": "We've suspended production until the parts arrive.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "audio": "tonight/audio/d094cbc559d13d5c.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "The manager decided they suspended production to fix the broken machines quickly.",
+          "meaning": "The boss stopped the work flow to repair the equipment.",
+          "audio": "tonight/audio/c8d248c04d81a476.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796895044054,
+      "again_count": 2,
+      "deck_name": "02 Dictation",
+      "deck_short": "02 Dictation",
+      "sentence": "The newly hired financial auditor, working from our central office across the city during the annual tax review, discovered an unverified deposit slip missing from the monthly accounting archive files.",
+      "focus_term": "deposit slip",
+      "orig_audio": "tonight/audio/orig_57a05412a2a68626.mp3",
+      "dissection": {
+        "chunk": "unverified deposit slip",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "slip",
+        "simple_meaning": "A bank paper form that has not been checked for accuracy.",
+        "sound_clue": "Focus on the 'd' in 'verified' linking into 'deposit', and keep 'slip' short and crisp.",
+        "ladder": [
+          {
+            "text": "slip",
+            "role": "Core head",
+            "audio": "tonight/audio/6bd59fde9b5c4f95.mp3"
+          },
+          {
+            "text": "deposit slip",
+            "role": "+ Modifier",
+            "audio": "tonight/audio/bdb7f5d08162a395.mp3"
+          },
+          {
+            "text": "unverified deposit slip",
+            "role": "Full chunk",
+            "audio": "tonight/audio/34b7b6d0619b9670.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "Did you find the unverified deposit slip?",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "audio": "tonight/audio/3c81ffd95ec7e5e7.mp3"
+          },
+          {
+            "text": "We've lost that unverified deposit slip today.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "audio": "tonight/audio/a295b5d86a249a7a.mp3"
+          },
+          {
+            "text": "I'm checking this unverified deposit slip now.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "audio": "tonight/audio/fff39371aadcd37b.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "Please double-check the unverified deposit slip before this afternoon's meeting.",
+          "meaning": "The boss questioned the location of the unchecked bank form.",
+          "audio": "tonight/audio/81e12ffcc45e8a4c.mp3"
+        },
+        "source": "gemini"
+      }
+    }
+  ]
+}
