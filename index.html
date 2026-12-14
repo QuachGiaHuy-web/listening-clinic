@@ -1171,6 +1171,7 @@
           <button type="button" class="seg-btn" data-min="2">≥2 lần</button>
         </div>
       </div>
+      <div id="cloud-sync-banner" style="display:none; font-size:0.76rem; color:var(--dim); margin-bottom:0.45rem;"></div>
       <div class="queue-list" id="queue-list"></div>
       <details class="q-done-details" id="done-details" style="display:none;">
         <summary><span id="done-summary-txt">Đã thông hôm nay</span></summary>
@@ -1715,13 +1716,19 @@
         const resolved = q.resolved_items || [];
 
         const listEl = $('queue-list');
-        const cloudBanner = IS_CLOUD && q.updated_label
-          ? `<div style="font-size:0.76rem; color:var(--dim); padding:0 0.25rem 0.45rem 0.25rem; width:100%;">Gói đồng bộ lúc ${esc(q.updated_label)}</div>`
-          : '';
+        const bannerEl = $('cloud-sync-banner');
+        if (bannerEl) {
+          if (IS_CLOUD && q.updated_label) {
+            bannerEl.style.display = 'block';
+            bannerEl.textContent = `Gói đồng bộ lúc ${q.updated_label}`;
+          } else {
+            bannerEl.style.display = 'none';
+          }
+        }
         if (!active.length) {
-          listEl.innerHTML = `${cloudBanner}<div style="font-size:0.82rem; color:var(--muted); padding:0.4rem 0.25rem;">${IS_CLOUD ? 'Bạn đã thông hết gói tối nay.' : 'Không còn câu kẹt trong bộ lọc này.'}</div>`;
+          listEl.innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:0.4rem 0.25rem;">${IS_CLOUD ? 'Bạn đã thông hết gói tối nay.' : 'Không còn câu kẹt trong bộ lọc này.'}</div>`;
         } else {
-          listEl.innerHTML = cloudBanner + active.map((it) => `
+          listEl.innerHTML = active.map((it) => `
             <button type="button" class="q-item ${state.activeItem?.cid === it.cid ? 'active' : ''}" data-cid="${it.cid}">
               <div class="q-item-top">
                 <span class="q-deck">${esc(it.deck_short)}</span>
