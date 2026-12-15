@@ -1,7 +1,7 @@
 {
-  "date_key": "2026-12-14",
-  "updated_label": "22:25 · 14/12",
-  "generated_at": 1797261940,
+  "date_key": "2026-12-15",
+  "updated_label": "16:28 · 15/12",
+  "generated_at": 1797326920,
   "pinned_accents": [
     "US",
     "UK",
@@ -10,296 +10,811 @@
   ],
   "items": [
     {
-      "cid": 1796555719000,
-      "again_count": 4,
+      "cid": 1796555719271,
+      "again_count": 3,
+      "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 02_Core_Mixed",
+      "deck_short": "02_Core_Mixed",
+      "sentence": "Two drafts of the employee handbook sit in our shared folder, October's legal review copy and Tuesday's clean file with the updated parental leave chart. Please send only that second version to the print shop so new hires receive accurate leave rules.",
+      "focus_term": "That second version → Tuesday's clean file",
+      "orig_audio": "tonight/audio/orig_c9396652ea014d5d.mp3",
+      "chunks": [
+        "that second version"
+      ],
+      "dissections": [
+        {
+          "chunk": "that second version",
+          "chunk_type": "noun_phrase",
+          "chunk_type_vi": "Cụm danh từ",
+          "head_word": "second",
+          "simple_meaning": "The specific newer file we just talked about.",
+          "sound_clue": "Link 'that' into 'second' by holding the 't' briefly, reducing 'that' to a quick tap.",
+          "ladder": [
+            {
+              "text": "second version",
+              "role": "Core anchor",
+              "audio": "tonight/audio/d84ec1cffbab820d.mp3"
+            },
+            {
+              "text": "that second version",
+              "role": "Full chunk",
+              "audio": "tonight/audio/9297fdc8bf86ace5.mp3"
+            },
+            {
+              "text": "send only that second version to",
+              "role": "In flow",
+              "audio": "tonight/audio/c0c754c95c2aa069.mp3"
+            }
+          ],
+          "hvpt": [
+            {
+              "text": "Please check that second version before the meeting.",
+              "engine": "pocket",
+              "voice": "michael",
+              "accent": "US",
+              "level": 1,
+              "tier_label": "Mức 1 · Khóa âm",
+              "target_speed": 1.0,
+              "audio": "tonight/audio/261ad6f44ff7da06.mp3"
+            },
+            {
+              "text": "The manager asked us to submit that second version by Friday afternoon.",
+              "engine": "pocket",
+              "voice": "paul",
+              "accent": "UK",
+              "level": 2,
+              "tier_label": "Mức 2 · Chôn giữa câu",
+              "target_speed": 1.05,
+              "audio": "tonight/audio/d6028bb571444e77.mp3"
+            },
+            {
+              "text": "All interns needing orientation packets must review that second version before accessing the portal.",
+              "engine": "edge",
+              "voice": "en-AU-WilliamMultilingualNeural",
+              "accent": "AU",
+              "level": 3,
+              "tier_label": "Mức 3 · Chịu tải 495",
+              "target_speed": 1.1,
+              "audio": "tonight/audio/f65ea33c1d230110.mp3"
+            }
+          ],
+          "final_check": {
+            "text": "Please send only that second version to the print shop so new hires receive accurate leave rules.",
+            "meaning": "Forward the updated file to the printer for new employees.",
+            "question": "Which file should be sent to the print shop?",
+            "options": [
+              "The shared folder draft",
+              "The updated second version",
+              "October's legal review copy"
+            ],
+            "correct_index": 1,
+            "audio": "tonight/audio/1acac564ab319de7.mp3"
+          },
+          "source": "gemini"
+        }
+      ],
+      "dissection": {
+        "chunk": "that second version",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "second",
+        "simple_meaning": "The specific newer file we just talked about.",
+        "sound_clue": "Link 'that' into 'second' by holding the 't' briefly, reducing 'that' to a quick tap.",
+        "ladder": [
+          {
+            "text": "second version",
+            "role": "Core anchor",
+            "audio": "tonight/audio/d84ec1cffbab820d.mp3"
+          },
+          {
+            "text": "that second version",
+            "role": "Full chunk",
+            "audio": "tonight/audio/9297fdc8bf86ace5.mp3"
+          },
+          {
+            "text": "send only that second version to",
+            "role": "In flow",
+            "audio": "tonight/audio/c0c754c95c2aa069.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "Please check that second version before the meeting.",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "level": 1,
+            "tier_label": "Mức 1 · Khóa âm",
+            "target_speed": 1.0,
+            "audio": "tonight/audio/261ad6f44ff7da06.mp3"
+          },
+          {
+            "text": "The manager asked us to submit that second version by Friday afternoon.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "level": 2,
+            "tier_label": "Mức 2 · Chôn giữa câu",
+            "target_speed": 1.05,
+            "audio": "tonight/audio/d6028bb571444e77.mp3"
+          },
+          {
+            "text": "All interns needing orientation packets must review that second version before accessing the portal.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "level": 3,
+            "tier_label": "Mức 3 · Chịu tải 495",
+            "target_speed": 1.1,
+            "audio": "tonight/audio/f65ea33c1d230110.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "Please send only that second version to the print shop so new hires receive accurate leave rules.",
+          "meaning": "Forward the updated file to the printer for new employees.",
+          "question": "Which file should be sent to the print shop?",
+          "options": [
+            "The shared folder draft",
+            "The updated second version",
+            "October's legal review copy"
+          ],
+          "correct_index": 1,
+          "audio": "tonight/audio/1acac564ab319de7.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796555719273,
+      "again_count": 2,
+      "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 02_Core_Mixed",
+      "deck_short": "02_Core_Mixed",
+      "sentence": "We called a local temp agency to fill in for two sick receptionists today.",
+      "focus_term": "temp agency",
+      "orig_audio": "tonight/audio/orig_e3b8a419c8a73d89.mp3",
+      "chunks": [
+        "temp agency"
+      ],
+      "dissections": [
+        {
+          "chunk": "temp agency",
+          "chunk_type": "noun_phrase",
+          "chunk_type_vi": "Cụm danh từ",
+          "head_word": "temp",
+          "simple_meaning": "A business that provides temporary workers to offices.",
+          "sound_clue": "Stress hits TEMP hard, while agency glides smoothly without pausing.",
+          "ladder": [
+            {
+              "text": "agency",
+              "role": "Core anchor",
+              "audio": "tonight/audio/2363c6391db9e35f.mp3"
+            },
+            {
+              "text": "temp agency",
+              "role": "+ Modifier",
+              "audio": "tonight/audio/08d867408f0c2766.mp3"
+            },
+            {
+              "text": "a local temp agency",
+              "role": "Full chunk",
+              "audio": "tonight/audio/4aef20f89b511f2e.mp3"
+            },
+            {
+              "text": "called a local temp agency today",
+              "role": "In flow",
+              "audio": "tonight/audio/6eb4240c8d025009.mp3"
+            }
+          ],
+          "hvpt": [
+            {
+              "text": "Our office contacted a local temp agency this morning.",
+              "engine": "pocket",
+              "voice": "michael",
+              "accent": "US",
+              "level": 1,
+              "tier_label": "Mức 1 · Khóa âm",
+              "target_speed": 1.0,
+              "audio": "tonight/audio/541392a5aa81f6e4.mp3"
+            },
+            {
+              "text": "Management decided that calling a local temp agency was the best way to handle staff shortages.",
+              "engine": "pocket",
+              "voice": "paul",
+              "accent": "UK",
+              "level": 2,
+              "tier_label": "Mức 2 · Chôn giữa câu",
+              "target_speed": 1.05,
+              "audio": "tonight/audio/8f03e832940743d7.mp3"
+            },
+            {
+              "text": "The human resources department, facing sudden staff absences, immediately called a local temp agency to cover the front desk.",
+              "engine": "edge",
+              "voice": "en-AU-WilliamMultilingualNeural",
+              "accent": "AU",
+              "level": 3,
+              "tier_label": "Mức 3 · Chịu tải 495",
+              "target_speed": 1.1,
+              "audio": "tonight/audio/7f0c37306af3c9c9.mp3"
+            }
+          ],
+          "final_check": {
+            "text": "The busy administration department quickly contacted a local temp agency to arrange coverage for the absent receptionists.",
+            "meaning": "The office reached out to a temporary staffing firm for front desk coverage.",
+            "question": "Who did the department contact for help?",
+            "options": [
+              "A permanent recruitment agency",
+              "A local travel consultant",
+              "A temporary staffing firm"
+            ],
+            "correct_index": 2,
+            "audio": "tonight/audio/c129e93dc389aca6.mp3"
+          },
+          "source": "gemini"
+        }
+      ],
+      "dissection": {
+        "chunk": "temp agency",
+        "chunk_type": "noun_phrase",
+        "chunk_type_vi": "Cụm danh từ",
+        "head_word": "temp",
+        "simple_meaning": "A business that provides temporary workers to offices.",
+        "sound_clue": "Stress hits TEMP hard, while agency glides smoothly without pausing.",
+        "ladder": [
+          {
+            "text": "agency",
+            "role": "Core anchor",
+            "audio": "tonight/audio/2363c6391db9e35f.mp3"
+          },
+          {
+            "text": "temp agency",
+            "role": "+ Modifier",
+            "audio": "tonight/audio/08d867408f0c2766.mp3"
+          },
+          {
+            "text": "a local temp agency",
+            "role": "Full chunk",
+            "audio": "tonight/audio/4aef20f89b511f2e.mp3"
+          },
+          {
+            "text": "called a local temp agency today",
+            "role": "In flow",
+            "audio": "tonight/audio/6eb4240c8d025009.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "Our office contacted a local temp agency this morning.",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "level": 1,
+            "tier_label": "Mức 1 · Khóa âm",
+            "target_speed": 1.0,
+            "audio": "tonight/audio/541392a5aa81f6e4.mp3"
+          },
+          {
+            "text": "Management decided that calling a local temp agency was the best way to handle staff shortages.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "level": 2,
+            "tier_label": "Mức 2 · Chôn giữa câu",
+            "target_speed": 1.05,
+            "audio": "tonight/audio/8f03e832940743d7.mp3"
+          },
+          {
+            "text": "The human resources department, facing sudden staff absences, immediately called a local temp agency to cover the front desk.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "level": 3,
+            "tier_label": "Mức 3 · Chịu tải 495",
+            "target_speed": 1.1,
+            "audio": "tonight/audio/7f0c37306af3c9c9.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "The busy administration department quickly contacted a local temp agency to arrange coverage for the absent receptionists.",
+          "meaning": "The office reached out to a temporary staffing firm for front desk coverage.",
+          "question": "Who did the department contact for help?",
+          "options": [
+            "A permanent recruitment agency",
+            "A local travel consultant",
+            "A temporary staffing firm"
+          ],
+          "correct_index": 2,
+          "audio": "tonight/audio/c129e93dc389aca6.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796555718990,
+      "again_count": 2,
       "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 01_SV_Gap_Progressive",
       "deck_short": "01_SV_Gap_Progressive",
-      "sentence": "Ms. Brooks, our compliance trainer leading mandatory workplace ethics and safety prevention workshops across every regional branch, uploaded the recorded seminar slides for night-shift employees yesterday afternoon.",
-      "focus_term": "Ms. Brooks → uploaded",
-      "orig_audio": "tonight/audio/orig_0d0e401852410ba0.mp3",
+      "sentence": "Current employees referring qualified external candidates for hard-to-fill technical or bilingual administrative openings this spring receive a five hundred dollar referral bonus once the new hire completes probation.",
+      "focus_term": "Current employees → receive",
+      "orig_audio": "tonight/audio/orig_a83067f6ec54518c.mp3",
+      "chunks": [
+        "referring qualified external candidates"
+      ],
+      "dissections": [
+        {
+          "chunk": "referring qualified external candidates",
+          "chunk_type": "verb_phrase",
+          "chunk_type_vi": "Cụm động từ / Bị động",
+          "head_word": "referring",
+          "simple_meaning": "Staff recommending good outsiders for job openings.",
+          "sound_clue": "Liaison drop: 'referring' links smoothly into 'qualified' with a soft flap t on qualified.",
+          "ladder": [
+            {
+              "text": "qualified candidates",
+              "role": "Core anchor",
+              "audio": "tonight/audio/abc66a023f13a502.mp3"
+            },
+            {
+              "text": "external candidates",
+              "role": "+ Modifier",
+              "audio": "tonight/audio/a3500d4edd11a8ff.mp3"
+            },
+            {
+              "text": "referring qualified external candidates",
+              "role": "Full chunk",
+              "audio": "tonight/audio/5a4cf22c6d372da3.mp3"
+            },
+            {
+              "text": "staff referring qualified external candidates this spring",
+              "role": "In flow",
+              "audio": "tonight/audio/ae4d7002496a459a.mp3"
+            }
+          ],
+          "hvpt": [
+            {
+              "text": "Staff members are referring qualified external candidates today.",
+              "engine": "pocket",
+              "voice": "michael",
+              "accent": "US",
+              "level": 1,
+              "tier_label": "Mức 1 · Khóa âm",
+              "target_speed": 1.0,
+              "audio": "tonight/audio/318bb4e36be679f7.mp3"
+            },
+            {
+              "text": "Our HR team loves when staff are referring qualified external candidates for open positions.",
+              "engine": "pocket",
+              "voice": "paul",
+              "accent": "UK",
+              "level": 2,
+              "tier_label": "Mức 2 · Chôn giữa câu",
+              "target_speed": 1.05,
+              "audio": "tonight/audio/141a81513c1ba9f2.mp3"
+            },
+            {
+              "text": "Current employees referring qualified external candidates for hard-to-fill technical roles will earn a nice bonus.",
+              "engine": "edge",
+              "voice": "en-AU-WilliamMultilingualNeural",
+              "accent": "AU",
+              "level": 3,
+              "tier_label": "Mức 3 · Chịu tải 495",
+              "target_speed": 1.1,
+              "audio": "tonight/audio/ad0b6964c5463010.mp3"
+            }
+          ],
+          "final_check": {
+            "text": "Current employees referring qualified external candidates for technical positions must submit forms before Friday.",
+            "meaning": "Staff recommending good applicants for tech jobs need to send paperwork by Friday.",
+            "question": "What must employees doing referrals do by Friday?",
+            "options": [
+              "Submit referral paperwork",
+              "Interview the new candidates",
+              "Complete their own probation"
+            ],
+            "correct_index": 0,
+            "audio": "tonight/audio/7d7164d227c03232.mp3"
+          },
+          "source": "gemini"
+        }
+      ],
       "dissection": {
-        "chunk": "compliance trainer",
-        "chunk_type": "noun_phrase",
-        "chunk_type_vi": "Cụm danh từ",
-        "head_word": "trainer",
-        "simple_meaning": "A person who teaches employees how to follow official company rules and laws.",
-        "sound_clue": "Stress the 'pli' in compliance and 'train' in trainer. The 'ce' in compliance sounds like a soft 's'.",
-        "ladder": [
-          {
-            "text": "trainer",
-            "role": "Core head",
-            "audio": "tonight/audio/aeea5a12bf2c213e.mp3"
-          },
-          {
-            "text": "compliance trainer",
-            "role": "Full chunk",
-            "audio": "tonight/audio/f348a3141581393c.mp3"
-          }
-        ],
-        "hvpt": [
-          {
-            "text": "The compliance trainer will lead the workshop this afternoon.",
-            "engine": "pocket",
-            "voice": "michael",
-            "accent": "US",
-            "audio": "tonight/audio/e2b2abbeae7b078f.mp3"
-          },
-          {
-            "text": "Did you see the email from our compliance trainer?",
-            "engine": "pocket",
-            "voice": "paul",
-            "accent": "UK",
-            "audio": "tonight/audio/3fb252ed7f8495e8.mp3"
-          },
-          {
-            "text": "We've hired a new compliance trainer for the safety workshop.",
-            "engine": "edge",
-            "voice": "en-AU-WilliamMultilingualNeural",
-            "accent": "AU",
-            "audio": "tonight/audio/7e5b902f7bc4d8c8.mp3"
-          }
-        ],
-        "final_check": {
-          "text": "The compliance trainer uploaded the training videos for all staff members yesterday.",
-          "meaning": "The rule expert posted the training videos for everyone to see yesterday.",
-          "audio": "tonight/audio/97771bc3bc5c147f.mp3"
-        },
-        "source": "gemini"
-      }
-    },
-    {
-      "cid": 1796895044055,
-      "again_count": 3,
-      "deck_name": "02 Dictation",
-      "deck_short": "02 Dictation",
-      "sentence": "A: I'm looking for the signed permission slip for the off-site factory visit tomorrow. B: I thought Sarah filed that form yesterday inside the blue client folder. A: Actually, I checked that folder already, and it's definitely not in there. B: In that case, let's call the client now to get another signed copy immediately.",
-      "focus_term": "permission slip",
-      "orig_audio": "tonight/audio/orig_86439ad3d332fe05.mp3",
-      "dissection": {
-        "chunk": "permission slip",
-        "chunk_type": "noun_phrase",
-        "chunk_type_vi": "Cụm danh từ",
-        "head_word": "slip",
-        "simple_meaning": "A paper document that gives official approval for someone to do something.",
-        "sound_clue": "The 'p' in 'slip' is not fully released. Focus on the smooth transition from the 'n' in permission to the 's' in slip.",
-        "ladder": [
-          {
-            "text": "slip",
-            "role": "Core head",
-            "audio": "tonight/audio/6bd59fde9b5c4f95.mp3"
-          },
-          {
-            "text": "permission slip",
-            "role": "Full chunk",
-            "audio": "tonight/audio/9e38c5f4577ea55a.mp3"
-          }
-        ],
-        "hvpt": [
-          {
-            "text": "Did you find the signed permission slip yet?",
-            "engine": "pocket",
-            "voice": "michael",
-            "accent": "US",
-            "audio": "tonight/audio/933d144da59aab4d.mp3"
-          },
-          {
-            "text": "We've misplaced the permission slip for the trip.",
-            "engine": "pocket",
-            "voice": "paul",
-            "accent": "UK",
-            "audio": "tonight/audio/751f21557a9a1355.mp3"
-          },
-          {
-            "text": "Please hand in your permission slip by noon.",
-            "engine": "edge",
-            "voice": "en-AU-WilliamMultilingualNeural",
-            "accent": "AU",
-            "audio": "tonight/audio/14e4144d873ee645.mp3"
-          }
-        ],
-        "final_check": {
-          "text": "Please double-check the permission slip before this afternoon's meeting.",
-          "meaning": "The speaker needs the official document to go on the planned work trip.",
-          "audio": "tonight/audio/a1917bea9e735093.mp3"
-        },
-        "source": "gemini"
-      }
-    },
-    {
-      "cid": 1796895044052,
-      "again_count": 3,
-      "deck_name": "02 Dictation",
-      "deck_short": "02 Dictation",
-      "sentence": "The management board expressed serious concern regarding recent schedule slippage on the main project.",
-      "focus_term": "slippage",
-      "orig_audio": "tonight/audio/orig_e4012350b858b536.mp3",
-      "dissection": {
-        "chunk": "schedule slippage",
-        "chunk_type": "noun_phrase",
-        "chunk_type_vi": "Cụm danh từ",
-        "head_word": "slippage",
-        "simple_meaning": "A delay in the planned timeline of a project.",
-        "sound_clue": "Focus on the 'sli-ppage' rhythm. The stress is on 'sli', and the 'ppage' is a quick, unstressed ending.",
-        "ladder": [
-          {
-            "text": "slippage",
-            "role": "Core head",
-            "audio": "tonight/audio/f9bf33fa3cfcffa2.mp3"
-          },
-          {
-            "text": "schedule slippage",
-            "role": "Full chunk",
-            "audio": "tonight/audio/98c418c3c4030d44.mp3"
-          }
-        ],
-        "hvpt": [
-          {
-            "text": "Did you notice the schedule slippage on the report?",
-            "engine": "pocket",
-            "voice": "michael",
-            "accent": "US",
-            "audio": "tonight/audio/c0dc1525271523d2.mp3"
-          },
-          {
-            "text": "We've had some schedule slippage due to the rain.",
-            "engine": "pocket",
-            "voice": "paul",
-            "accent": "UK",
-            "audio": "tonight/audio/f26ff43cf90c01a1.mp3"
-          },
-          {
-            "text": "They aren't happy about the current schedule slippage.",
-            "engine": "edge",
-            "voice": "en-AU-WilliamMultilingualNeural",
-            "accent": "AU",
-            "audio": "tonight/audio/fcbf2c944749c29d.mp3"
-          }
-        ],
-        "final_check": {
-          "text": "The team lead explained that the schedule slippage will delay our final delivery date.",
-          "meaning": "The project leader said the timeline delay will push back when we finish.",
-          "audio": "tonight/audio/ee683e018fa22726.mp3"
-        },
-        "source": "gemini"
-      }
-    },
-    {
-      "cid": 1559931012137,
-      "again_count": 2,
-      "deck_name": "05 4000 Essential English Words / 4.Book",
-      "deck_short": "4.Book",
-      "sentence": "The oil company suspended production until it was sure the factory was safe.",
-      "focus_term": "suspend",
-      "orig_audio": "tonight/audio/orig_d192144c458e61f0.mp3",
-      "dissection": {
-        "chunk": "suspended production",
+        "chunk": "referring qualified external candidates",
         "chunk_type": "verb_phrase",
         "chunk_type_vi": "Cụm động từ / Bị động",
-        "head_word": "production",
-        "simple_meaning": "To stop making things for a short time.",
-        "sound_clue": "The 'd' at the end of suspended blends into the 'p' sound of production. Focus on the rhythm: sus-PEN-ded pro-DUC-tion.",
+        "head_word": "referring",
+        "simple_meaning": "Staff recommending good outsiders for job openings.",
+        "sound_clue": "Liaison drop: 'referring' links smoothly into 'qualified' with a soft flap t on qualified.",
         "ladder": [
           {
-            "text": "production",
-            "role": "Action anchor",
-            "audio": "tonight/audio/d3ae4ab40d375f23.mp3"
+            "text": "qualified candidates",
+            "role": "Core anchor",
+            "audio": "tonight/audio/abc66a023f13a502.mp3"
           },
           {
-            "text": "suspended production",
-            "role": "Full verb chunk",
-            "audio": "tonight/audio/6e6859f54327db34.mp3"
+            "text": "external candidates",
+            "role": "+ Modifier",
+            "audio": "tonight/audio/a3500d4edd11a8ff.mp3"
+          },
+          {
+            "text": "referring qualified external candidates",
+            "role": "Full chunk",
+            "audio": "tonight/audio/5a4cf22c6d372da3.mp3"
+          },
+          {
+            "text": "staff referring qualified external candidates this spring",
+            "role": "In flow",
+            "audio": "tonight/audio/ae4d7002496a459a.mp3"
           }
         ],
         "hvpt": [
           {
-            "text": "They suspended production because of the storm.",
+            "text": "Staff members are referring qualified external candidates today.",
             "engine": "pocket",
             "voice": "michael",
             "accent": "US",
-            "audio": "tonight/audio/aa86d53578edd7b2.mp3"
+            "level": 1,
+            "tier_label": "Mức 1 · Khóa âm",
+            "target_speed": 1.0,
+            "audio": "tonight/audio/318bb4e36be679f7.mp3"
           },
           {
-            "text": "Why have they suspended production this week?",
+            "text": "Our HR team loves when staff are referring qualified external candidates for open positions.",
             "engine": "pocket",
             "voice": "paul",
             "accent": "UK",
-            "audio": "tonight/audio/98f832f3e4521f01.mp3"
+            "level": 2,
+            "tier_label": "Mức 2 · Chôn giữa câu",
+            "target_speed": 1.05,
+            "audio": "tonight/audio/141a81513c1ba9f2.mp3"
           },
           {
-            "text": "We've suspended production until the parts arrive.",
+            "text": "Current employees referring qualified external candidates for hard-to-fill technical roles will earn a nice bonus.",
             "engine": "edge",
             "voice": "en-AU-WilliamMultilingualNeural",
             "accent": "AU",
-            "audio": "tonight/audio/d094cbc559d13d5c.mp3"
+            "level": 3,
+            "tier_label": "Mức 3 · Chịu tải 495",
+            "target_speed": 1.1,
+            "audio": "tonight/audio/ad0b6964c5463010.mp3"
           }
         ],
         "final_check": {
-          "text": "The manager decided they suspended production to fix the broken machines quickly.",
-          "meaning": "The boss stopped the work flow to repair the equipment.",
-          "audio": "tonight/audio/c8d248c04d81a476.mp3"
+          "text": "Current employees referring qualified external candidates for technical positions must submit forms before Friday.",
+          "meaning": "Staff recommending good applicants for tech jobs need to send paperwork by Friday.",
+          "question": "What must employees doing referrals do by Friday?",
+          "options": [
+            "Submit referral paperwork",
+            "Interview the new candidates",
+            "Complete their own probation"
+          ],
+          "correct_index": 0,
+          "audio": "tonight/audio/7d7164d227c03232.mp3"
         },
         "source": "gemini"
       }
     },
     {
-      "cid": 1796895044054,
+      "cid": 1796555718995,
       "again_count": 2,
-      "deck_name": "02 Dictation",
-      "deck_short": "02 Dictation",
-      "sentence": "The newly hired financial auditor, working from our central office across the city during the annual tax review, discovered an unverified deposit slip missing from the monthly accounting archive files.",
-      "focus_term": "deposit slip",
-      "orig_audio": "tonight/audio/orig_57a05412a2a68626.mp3",
+      "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 01_SV_Gap_Progressive",
+      "deck_short": "01_SV_Gap_Progressive",
+      "sentence": "Updated instructions for tuition reimbursement claims under our annual professional certification support program in human resources appear at the top of this month's internal staff newsletter.",
+      "focus_term": "Updated instructions → appear",
+      "orig_audio": "tonight/audio/orig_10800202cb482db3.mp3",
+      "chunks": [
+        "Updated instructions"
+      ],
+      "dissections": [
+        {
+          "chunk": "Updated instructions",
+          "chunk_type": "noun_phrase",
+          "chunk_type_vi": "Cụm danh từ",
+          "head_word": "instructions",
+          "simple_meaning": "New steps or guidelines for doing something.",
+          "sound_clue": "Link the final /t/ of Updated smoothly into the vowel sound /ɪ/ of instructions.",
+          "ladder": [
+            {
+              "text": "instructions",
+              "role": "Core anchor",
+              "audio": "tonight/audio/73391a5af7d9e411.mp3"
+            },
+            {
+              "text": "Updated instructions",
+              "role": "+ Modifier",
+              "audio": "tonight/audio/37a85327709971b8.mp3"
+            },
+            {
+              "text": "Updated instructions",
+              "role": "Full chunk",
+              "audio": "tonight/audio/37a85327709971b8.mp3"
+            },
+            {
+              "text": "The updated instructions for claims",
+              "role": "In flow",
+              "audio": "tonight/audio/3b5bdb7d33c5ab6f.mp3"
+            }
+          ],
+          "hvpt": [
+            {
+              "text": "Updated instructions for the new employee benefits are available online.",
+              "engine": "pocket",
+              "voice": "michael",
+              "accent": "US",
+              "level": 1,
+              "tier_label": "Mức 1 · Khóa âm",
+              "target_speed": 1.0,
+              "audio": "tonight/audio/a80886267d108d7b.mp3"
+            },
+            {
+              "text": "All updated instructions regarding our office parking policy were emailed yesterday.",
+              "engine": "pocket",
+              "voice": "paul",
+              "accent": "UK",
+              "level": 2,
+              "tier_label": "Mức 2 · Chôn giữa câu",
+              "target_speed": 1.05,
+              "audio": "tonight/audio/3d7c8830c975af82.mp3"
+            },
+            {
+              "text": "Updated instructions concerning annual tuition reimbursement claims under our human resources program appear online.",
+              "engine": "edge",
+              "voice": "en-AU-WilliamMultilingualNeural",
+              "accent": "AU",
+              "level": 3,
+              "tier_label": "Mức 3 · Chịu tải 495",
+              "target_speed": 1.1,
+              "audio": "tonight/audio/ed48062eb7403bee.mp3"
+            }
+          ],
+          "final_check": {
+            "text": "Updated instructions regarding our annual tuition reimbursement claims appear at the top of this month's newsletter.",
+            "meaning": "New guidelines for course fee refunds are listed at the start of the staff newsletter.",
+            "question": "Where do the new instructions appear?",
+            "options": [
+              "At the top of the monthly newsletter",
+              "Inside the human resources handbook",
+              "On the main company bulletin board"
+            ],
+            "correct_index": 0,
+            "audio": "tonight/audio/5f76fae0915205c2.mp3"
+          },
+          "source": "gemini"
+        }
+      ],
       "dissection": {
-        "chunk": "unverified deposit slip",
+        "chunk": "Updated instructions",
         "chunk_type": "noun_phrase",
         "chunk_type_vi": "Cụm danh từ",
-        "head_word": "slip",
-        "simple_meaning": "A bank paper form that has not been checked for accuracy.",
-        "sound_clue": "Focus on the 'd' in 'verified' linking into 'deposit', and keep 'slip' short and crisp.",
+        "head_word": "instructions",
+        "simple_meaning": "New steps or guidelines for doing something.",
+        "sound_clue": "Link the final /t/ of Updated smoothly into the vowel sound /ɪ/ of instructions.",
         "ladder": [
           {
-            "text": "slip",
-            "role": "Core head",
-            "audio": "tonight/audio/6bd59fde9b5c4f95.mp3"
+            "text": "instructions",
+            "role": "Core anchor",
+            "audio": "tonight/audio/73391a5af7d9e411.mp3"
           },
           {
-            "text": "deposit slip",
+            "text": "Updated instructions",
             "role": "+ Modifier",
-            "audio": "tonight/audio/bdb7f5d08162a395.mp3"
+            "audio": "tonight/audio/37a85327709971b8.mp3"
           },
           {
-            "text": "unverified deposit slip",
+            "text": "Updated instructions",
             "role": "Full chunk",
-            "audio": "tonight/audio/34b7b6d0619b9670.mp3"
+            "audio": "tonight/audio/37a85327709971b8.mp3"
+          },
+          {
+            "text": "The updated instructions for claims",
+            "role": "In flow",
+            "audio": "tonight/audio/3b5bdb7d33c5ab6f.mp3"
           }
         ],
         "hvpt": [
           {
-            "text": "Did you find the unverified deposit slip?",
+            "text": "Updated instructions for the new employee benefits are available online.",
             "engine": "pocket",
             "voice": "michael",
             "accent": "US",
-            "audio": "tonight/audio/3c81ffd95ec7e5e7.mp3"
+            "level": 1,
+            "tier_label": "Mức 1 · Khóa âm",
+            "target_speed": 1.0,
+            "audio": "tonight/audio/a80886267d108d7b.mp3"
           },
           {
-            "text": "We've lost that unverified deposit slip today.",
+            "text": "All updated instructions regarding our office parking policy were emailed yesterday.",
             "engine": "pocket",
             "voice": "paul",
             "accent": "UK",
-            "audio": "tonight/audio/a295b5d86a249a7a.mp3"
+            "level": 2,
+            "tier_label": "Mức 2 · Chôn giữa câu",
+            "target_speed": 1.05,
+            "audio": "tonight/audio/3d7c8830c975af82.mp3"
           },
           {
-            "text": "I'm checking this unverified deposit slip now.",
+            "text": "Updated instructions concerning annual tuition reimbursement claims under our human resources program appear online.",
             "engine": "edge",
             "voice": "en-AU-WilliamMultilingualNeural",
             "accent": "AU",
-            "audio": "tonight/audio/fff39371aadcd37b.mp3"
+            "level": 3,
+            "tier_label": "Mức 3 · Chịu tải 495",
+            "target_speed": 1.1,
+            "audio": "tonight/audio/ed48062eb7403bee.mp3"
           }
         ],
         "final_check": {
-          "text": "Please double-check the unverified deposit slip before this afternoon's meeting.",
-          "meaning": "The boss questioned the location of the unchecked bank form.",
-          "audio": "tonight/audio/81e12ffcc45e8a4c.mp3"
+          "text": "Updated instructions regarding our annual tuition reimbursement claims appear at the top of this month's newsletter.",
+          "meaning": "New guidelines for course fee refunds are listed at the start of the staff newsletter.",
+          "question": "Where do the new instructions appear?",
+          "options": [
+            "At the top of the monthly newsletter",
+            "Inside the human resources handbook",
+            "On the main company bulletin board"
+          ],
+          "correct_index": 0,
+          "audio": "tonight/audio/5f76fae0915205c2.mp3"
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "cid": 1796555718965,
+      "again_count": 12,
+      "deck_name": "01 TOEIC Listening 495 / 01_Office_HR / 01_SV_Gap_Progressive",
+      "deck_short": "01_SV_Gap_Progressive",
+      "sentence": "Temporary receptionists assigned to our busy main lobby desk receive a printed directory of internal phone extensions.",
+      "focus_term": "Temporary receptionists → receive",
+      "orig_audio": "tonight/audio/orig_072c648e80e08567.mp3",
+      "chunks": [
+        "assigned to our busy main lobby desk"
+      ],
+      "dissections": [
+        {
+          "chunk": "assigned to our busy main lobby desk",
+          "chunk_type": "prepositional_phrase",
+          "chunk_type_vi": "Cụm giới từ",
+          "head_word": "assigned",
+          "simple_meaning": "Placed or put to work at the main lobby desk.",
+          "sound_clue": "Link 'assigned' directly to 'to', dropping the hard stop; blend 'busy main' smoothly.",
+          "ladder": [
+            {
+              "text": "assigned",
+              "role": "Core anchor",
+              "audio": "tonight/audio/f42573843e5ba41a.mp3"
+            },
+            {
+              "text": "assigned to our desk",
+              "role": "+ Modifier",
+              "audio": "tonight/audio/6a77aa74ab3ef97a.mp3"
+            },
+            {
+              "text": "assigned to our busy main lobby desk",
+              "role": "Full chunk",
+              "audio": "tonight/audio/a532c1804111b3ca.mp3"
+            },
+            {
+              "text": "were assigned to our busy main lobby desk yesterday",
+              "role": "In flow",
+              "audio": "tonight/audio/1d7a216207ba874a.mp3"
+            }
+          ],
+          "hvpt": [
+            {
+              "text": "New temps assigned to our busy main lobby desk need badges.",
+              "engine": "pocket",
+              "voice": "michael",
+              "accent": "US",
+              "level": 1,
+              "tier_label": "Mức 1 · Khóa âm",
+              "target_speed": 1.0,
+              "audio": "tonight/audio/993075669731ac7c.mp3"
+            },
+            {
+              "text": "All workers assigned to our busy main lobby desk must wear uniforms.",
+              "engine": "pocket",
+              "voice": "paul",
+              "accent": "UK",
+              "level": 2,
+              "tier_label": "Mức 2 · Chôn giữa câu",
+              "target_speed": 1.05,
+              "audio": "tonight/audio/b6f01fffcc1716ad.mp3"
+            },
+            {
+              "text": "Temporary receptionists assigned to our busy main lobby desk receive a printed directory of internal phone extensions.",
+              "engine": "edge",
+              "voice": "en-AU-WilliamMultilingualNeural",
+              "accent": "AU",
+              "level": 3,
+              "tier_label": "Mức 3 · Chịu tải 495",
+              "target_speed": 1.1,
+              "audio": "tonight/audio/2392d37e2e57e497.mp3"
+            }
+          ],
+          "final_check": {
+            "text": "Several temporary receptionists assigned to our busy main lobby desk received updated phone directories this morning.",
+            "meaning": "Temp staff working at the main lobby got new phone extension lists today.",
+            "question": "Where were these temporary receptionists working?",
+            "options": [
+              "In the human resources office",
+              "At the corporate mailroom",
+              "At the main lobby desk"
+            ],
+            "correct_index": 2,
+            "audio": "tonight/audio/756e1efbc1149d6c.mp3"
+          },
+          "source": "gemini"
+        }
+      ],
+      "dissection": {
+        "chunk": "assigned to our busy main lobby desk",
+        "chunk_type": "prepositional_phrase",
+        "chunk_type_vi": "Cụm giới từ",
+        "head_word": "assigned",
+        "simple_meaning": "Placed or put to work at the main lobby desk.",
+        "sound_clue": "Link 'assigned' directly to 'to', dropping the hard stop; blend 'busy main' smoothly.",
+        "ladder": [
+          {
+            "text": "assigned",
+            "role": "Core anchor",
+            "audio": "tonight/audio/f42573843e5ba41a.mp3"
+          },
+          {
+            "text": "assigned to our desk",
+            "role": "+ Modifier",
+            "audio": "tonight/audio/6a77aa74ab3ef97a.mp3"
+          },
+          {
+            "text": "assigned to our busy main lobby desk",
+            "role": "Full chunk",
+            "audio": "tonight/audio/a532c1804111b3ca.mp3"
+          },
+          {
+            "text": "were assigned to our busy main lobby desk yesterday",
+            "role": "In flow",
+            "audio": "tonight/audio/1d7a216207ba874a.mp3"
+          }
+        ],
+        "hvpt": [
+          {
+            "text": "New temps assigned to our busy main lobby desk need badges.",
+            "engine": "pocket",
+            "voice": "michael",
+            "accent": "US",
+            "level": 1,
+            "tier_label": "Mức 1 · Khóa âm",
+            "target_speed": 1.0,
+            "audio": "tonight/audio/993075669731ac7c.mp3"
+          },
+          {
+            "text": "All workers assigned to our busy main lobby desk must wear uniforms.",
+            "engine": "pocket",
+            "voice": "paul",
+            "accent": "UK",
+            "level": 2,
+            "tier_label": "Mức 2 · Chôn giữa câu",
+            "target_speed": 1.05,
+            "audio": "tonight/audio/b6f01fffcc1716ad.mp3"
+          },
+          {
+            "text": "Temporary receptionists assigned to our busy main lobby desk receive a printed directory of internal phone extensions.",
+            "engine": "edge",
+            "voice": "en-AU-WilliamMultilingualNeural",
+            "accent": "AU",
+            "level": 3,
+            "tier_label": "Mức 3 · Chịu tải 495",
+            "target_speed": 1.1,
+            "audio": "tonight/audio/2392d37e2e57e497.mp3"
+          }
+        ],
+        "final_check": {
+          "text": "Several temporary receptionists assigned to our busy main lobby desk received updated phone directories this morning.",
+          "meaning": "Temp staff working at the main lobby got new phone extension lists today.",
+          "question": "Where were these temporary receptionists working?",
+          "options": [
+            "In the human resources office",
+            "At the corporate mailroom",
+            "At the main lobby desk"
+          ],
+          "correct_index": 2,
+          "audio": "tonight/audio/756e1efbc1149d6c.mp3"
         },
         "source": "gemini"
       }

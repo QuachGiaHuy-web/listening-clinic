@@ -498,51 +498,180 @@
       flex-shrink: 0;
     }
 
-    .sentence-canvas {
+    .sentence-prose {
       font-family: var(--font-serif);
       font-size: clamp(1.3rem, 2.5vw, 1.65rem);
-      line-height: 1.6;
+      line-height: 1.62;
       letter-spacing: -0.01em;
-      margin: 0.4rem 0 0.75rem 0;
+      margin: 0.45rem 0 0.7rem 0;
       color: var(--ink);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.22em 0.3em;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
 
-    .sentence-canvas.blind-text .word-tok {
-      color: transparent;
-      background: var(--raised);
-      border-radius: 6px;
+    .sentence-prose.blind-text {
+      filter: blur(8px);
+      opacity: 0.25;
       user-select: none;
+      -webkit-user-select: none;
     }
 
-    .sentence-canvas.blind-text .word-tok.selected {
-      background: var(--accent-soft);
-    }
-
-    .word-tok {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      padding: 0.08em 0.22em;
-      margin: -0.08em -0.1em;
-      border-radius: 8px;
-      font: inherit;
-      color: inherit;
-      min-block-size: auto;
+    mark.chunk-mark {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 0.04em 0.28em;
+      cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .word-tok:hover {
+    mark.chunk-mark:hover {
       background: var(--raised);
     }
 
-    .word-tok.selected {
+    mark.chunk-mark.active {
       background: var(--accent-soft);
-      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
       color: var(--accent);
+      font-weight: 500;
+    }
+
+    mark.chunk-mark.pending {
+      background: transparent;
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+    }
+
+    .stage-tools-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .model-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .model-select {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.34rem 1.7rem 0.34rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 550;
+      color: var(--ink);
+      max-width: 230px;
+      min-block-size: var(--target-min);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8074' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+    }
+
+    .model-select:hover {
+      border-color: var(--hairline-strong);
+      background-color: var(--raised);
+    }
+
+    .probe-mini-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 0.34rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .probe-mini-btn:hover {
+      border-color: var(--hairline-strong);
+      background: var(--raised);
+      color: var(--ink);
+    }
+
+    .chunk-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 0.75rem 0;
+    }
+
+    .chunk-tab {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .chunk-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .chunk-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 0.34rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 550;
+    }
+
+    .chunk-tab-rm {
+      appearance: none;
+      border: none;
+      border-left: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--muted);
+      padding: 0 0.48rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .chunk-tab-rm:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .flow-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .model-meta-pill {
+      font-size: 0.76rem;
+      color: var(--dim);
     }
 
     .tap-hint {
@@ -817,6 +946,133 @@
       background: var(--raised);
       color: var(--ink);
     }
+
+    .tier-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tier-tag.lvl-2 {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .tier-tag.lvl-3 {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .quiz-wrap {
+      margin: 0.85rem 0 1rem 0;
+    }
+
+    .quiz-q {
+      margin: 0 0 0.55rem 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 0.55rem 0.8rem;
+      min-block-size: 46px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--hairline-strong);
+      background: var(--raised);
+    }
+
+    .quiz-opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--raised);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--ink);
+    }
+
+    .quiz-opt.correct .quiz-opt-key {
+      background: var(--sage);
+      color: var(--sage-ink);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--ink);
+    }
+
+    .quiz-opt.wrong .quiz-opt-key {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .quiz-feedback {
+      margin: 0.55rem 0 0 0;
+      font-size: 0.82rem;
+      font-weight: 550;
+    }
+
+    .quiz-feedback.ok { color: var(--sage); }
+    .quiz-feedback.bad { color: var(--danger); }
+
+    .probe-list {
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .probe-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .probe-row:last-child { border-bottom: none; }
 
     .acc-voice {
       font-size: 0.76rem;
@@ -1246,8 +1502,13 @@
         <form method="dialog"><button class="dlg-close" aria-label="Đóng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></form>
       </div>
       <div class="notice-inline" id="cfg-status-box">Đang kiểm tra trạng thái Gemini Key & giọng đọc...</div>
+      <div class="controls-row" style="justify-content:space-between; margin-bottom:0.85rem;">
+        <span style="font-size:0.82rem; color:var(--muted);">Kiểm tra độ trễ thực tế các model từ máy bạn</span>
+        <button type="button" class="btn subtle" id="btn-probe-settings" style="padding:0.38rem 0.7rem; font-size:0.8rem;">Đo tốc độ model</button>
+      </div>
+      <div class="probe-list" id="probe-results-box" style="display:none; margin-bottom:0.85rem;"></div>
       <label class="field-lbl" for="cfg-keys-input">Cập nhật Gemini API Key (mỗi dòng 1 key — tự động đồng bộ nếu bạn dùng Extension)</label>
-      <textarea class="textarea-box" id="cfg-keys-input" rows="3" placeholder="Dán key AIza... (chỉ lưu local trên máy bạn)"></textarea>
+      <textarea class="textarea-box" id="cfg-keys-input" rows="3" placeholder="Dán Gemini API key của bạn (chỉ lưu local trên máy)"></textarea>
       <div class="controls-row" style="justify-content:space-between;">
         <button type="button" class="btn subtle" id="btn-clear-cache">Xóa cache bài đã mổ xẻ</button>
         <button type="button" class="btn primary" id="btn-save-keys">Lưu Key</button>
@@ -1282,21 +1543,24 @@
         window: localStorage.getItem('clinic_window') || 'today',
         minAgain: Number(localStorage.getItem('clinic_min_again') || 3),
         speed: Number(localStorage.getItem('clinic_speed') || 1.0),
-        blindAll: false,
+        blindAll: true,
         blindOriginal: false,
         queue: null,
         activeItem: null,
-        tokens: [],
-        selStart: -1,
-        selEnd: -1,
+        activeChunk: '',
+        pendingChunk: '',
         dissection: null,
+        dissectionCache: new Map(), // `${cid}|${chunk.toLowerCase()}` -> dis
         loadingDissect: false,
         finalRevealed: false,
+        quizPick: null,
         hvptUnmasked: new Set(),
         pinnedVoices: [],
         network: null,
         phoneSync: null,
         config: null,
+        probeMap: null,
+        probingModels: false,
         publishing: false,
         cloudPack: null,
       };
@@ -1356,10 +1620,14 @@
       function setPlayingHighlight(id) {
         activePlayingId = id;
         document.querySelectorAll('[data-play-id]').forEach((el) => {
-          el.classList.toggle('playing', Boolean(id && el.dataset.playId === id));
+          const match = Boolean(id && el.dataset.playId === id);
+          el.classList.toggle('playing', match);
+          if (match) {
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+          }
         });
         const mobPlay = $('mob-play');
-        if (mobPlay) mobPlay.textContent = id ? 'Dừng phát' : 'Phát tiếp';
+        if (mobPlay) mobPlay.textContent = id ? 'Dừng phát' : (state.dissection ? 'Chạy tất cả' : 'Nghe gốc');
       }
 
       async function fetchAudioBuffer(spec) {
@@ -1395,9 +1663,8 @@
         const primary = state.pinnedVoices[0] || { engine: 'pocket', voice: 'michael', accent: 'US' };
         const engine = spec.engine || primary.engine;
         const voice = spec.voice || primary.voice;
-        const speed = Number(spec.speed || state.speed || 1.0);
         const text = String(spec.text || '').trim();
-        const key = `${engine}|${voice}|${speed.toFixed(2)}|${text}`;
+        const key = `${engine}|${voice}|1.00|${text}`;
         if (audioBlobCache.has(key)) return audioBlobCache.get(key);
         if (audioInflight.has(key)) return audioInflight.get(key);
 
@@ -1408,7 +1675,7 @@
             model: engine,
             voice,
             input: text,
-            speed,
+            speed: 1.0,
             response_format: 'mp3',
             priority: spec.priority || 'preview',
           }),
@@ -1423,40 +1690,43 @@
         return p;
       }
 
-      async function playArrayBuffer(ab, seqGuard, applyClientSpeed = false) {
+      async function playArrayBuffer(ab, seqGuard, rawRate = 1.0) {
         if (seqGuard !== playSeq) return;
-        const rate = applyClientSpeed ? Math.max(0.7, Math.min(1.4, Number(state.speed) || 1.0)) : 1.0;
-        const ctx = ensureAudioCtx();
-        if (ctx) {
-          try {
-            const copy = ab.slice(0);
-            const decoded = await ctx.decodeAudioData(copy);
-            if (seqGuard !== playSeq) return;
-            await new Promise((resolve) => {
-              const src = ctx.createBufferSource();
-              src.buffer = decoded;
-              if (Math.abs(rate - 1.0) > 0.01) src.playbackRate.value = rate;
-              if (!activeWaitResolve && seqGuard !== playSeq) { resolve(); return; }
-              src.connect(ctx.destination);
-              activeSource = src;
-              const done = () => {
-                if (activeSource === src) activeSource = null;
-                if (activeWaitResolve === done) activeWaitResolve = null;
-                resolve();
-              };
-              activeWaitResolve = done;
-              src.onended = done;
-              src.start(0);
-            });
-            return;
-          } catch {}
+        const rate = Math.max(0.7, Math.min(1.5, Number(rawRate) || 1.0));
+        // Pitch-preserving HTMLAudio when rate != 1.0 so high-speed listening sounds natural
+        if (Math.abs(rate - 1.0) <= 0.01) {
+          const ctx = ensureAudioCtx();
+          if (ctx) {
+            try {
+              const copy = ab.slice(0);
+              const decoded = await ctx.decodeAudioData(copy);
+              if (seqGuard !== playSeq) return;
+              await new Promise((resolve) => {
+                const src = ctx.createBufferSource();
+                src.buffer = decoded;
+                if (seqGuard !== playSeq) { resolve(); return; }
+                src.connect(ctx.destination);
+                activeSource = src;
+                const done = () => {
+                  if (activeSource === src) activeSource = null;
+                  if (activeWaitResolve === done) activeWaitResolve = null;
+                  resolve();
+                };
+                activeWaitResolve = done;
+                src.onended = done;
+                src.start(0);
+              });
+              return;
+            } catch {}
+          }
         }
 
-        // Clean fallback via HTMLAudioElement
         const blob = new Blob([ab], { type: 'audio/mpeg' });
         const url = URL.createObjectURL(blob);
         await new Promise((resolve) => {
           const audio = new Audio(url);
+          if ('preservesPitch' in audio) audio.preservesPitch = true;
+          if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
           if (Math.abs(rate - 1.0) > 0.01) audio.playbackRate = rate;
           activeHtmlAudio = audio;
           const done = () => {
@@ -1472,6 +1742,21 @@
         });
       }
 
+      function sleepSeq(ms, mySeq) {
+        if (mySeq !== playSeq || ms <= 0) return Promise.resolve();
+        return new Promise((resolve) => {
+          const t = setTimeout(() => {
+            if (activeWaitResolve === done) activeWaitResolve = null;
+            resolve();
+          }, ms);
+          const done = () => {
+            clearTimeout(t);
+            resolve();
+          };
+          activeWaitResolve = done;
+        });
+      }
+
       async function playSingle(spec, highlightId) {
         ensureAudioCtx();
         if (activePlayingId === highlightId) {
@@ -1484,7 +1769,8 @@
         try {
           const ab = await fetchAudioBuffer({ ...spec, priority: 'preview' });
           if (mySeq !== playSeq) return;
-          await playArrayBuffer(ab, mySeq, Boolean(spec.cloudAudio || spec.mediaFile));
+          const effRate = Number(state.speed || 1.0) * Number(spec.tierSpeed || 1.0);
+          await playArrayBuffer(ab, mySeq, effRate);
         } catch (err) {
           if (mySeq === playSeq) showToast('Không phát được âm thanh, kiểm tra Local TTS Hub');
         } finally {
@@ -1507,14 +1793,110 @@
           try {
             const ab = await fetchAudioBuffer({ ...it, priority: 'preview' });
             if (mySeq !== playSeq) return;
-            await playArrayBuffer(ab, mySeq, Boolean(it.cloudAudio || it.mediaFile));
+            const effRate = Number(state.speed || 1.0) * Number(it.tierSpeed || 1.0);
+            await playArrayBuffer(ab, mySeq, effRate);
             if (mySeq !== playSeq) return;
             if (i < items.length - 1) {
-              await new Promise((r) => setTimeout(r, 320));
+              await sleepSeq(Number(it.pauseAfter || 320), mySeq);
             }
           } catch {}
         }
         if (mySeq === playSeq) setPlayingHighlight('');
+      }
+
+      function buildChunkFlowSteps(item, dis) {
+        const steps = [];
+        if (item.cloudOrigAudio) steps.push({ cloudAudio: item.cloudOrigAudio, highlightId: 'orig', pauseAfter: 450 });
+        else if (item.audio_file) steps.push({ mediaFile: item.audio_file, highlightId: 'orig', pauseAfter: 450 });
+        else steps.push({ text: item.sentence, highlightId: 'orig', pauseAfter: 450 });
+
+        const ladder = dis.ladder || [];
+        ladder.forEach((s, idx) => {
+          const pauseAfter = idx === ladder.length - 1 ? 520 : 300;
+          steps.push(s.audio
+            ? { cloudAudio: s.audio, highlightId: `lad-${idx}`, pauseAfter }
+            : { text: s.text, highlightId: `lad-${idx}`, pauseAfter });
+        });
+
+        const hvpt = dis.hvpt || [];
+        hvpt.forEach((h, i) => {
+          const pauseAfter = i === hvpt.length - 1 ? 580 : 420;
+          steps.push(h.audio
+            ? { cloudAudio: h.audio, tierSpeed: h.target_speed || 1.0, highlightId: `hvpt-${i}`, pauseAfter }
+            : { text: h.text, engine: h.engine, voice: h.voice, tierSpeed: h.target_speed || 1.0, highlightId: `hvpt-${i}`, pauseAfter });
+        });
+
+        const fc = dis.final_check;
+        if (fc?.text) {
+          steps.push(fc.audio
+            ? { cloudAudio: fc.audio, tierSpeed: 1.05, highlightId: 'final', pauseAfter: 250 }
+            : { text: fc.text, tierSpeed: 1.05, highlightId: 'final', pauseAfter: 250 });
+        }
+        return steps;
+      }
+
+      async function runAutoFlow(allChunks = false) {
+        const it = state.activeItem;
+        if (!it) return;
+        const btnKey = allChunks ? 'auto-all-chunks' : 'auto-flow';
+        if (activePlayingId && (activePlayingId === btnKey || state._inAutoFlow)) {
+          stopAudio();
+          return;
+        }
+        ensureAudioCtx();
+        stopAudio();
+        const mySeq = playSeq;
+        state._inAutoFlow = btnKey;
+        const refreshFlowBtns = () => {
+          const b1 = $('btn-auto-flow');
+          const b2 = $('btn-auto-all-chunks');
+          if (b1) b1.classList.toggle('playing', state._inAutoFlow === 'auto-flow' && mySeq === playSeq);
+          if (b2) b2.classList.toggle('playing', state._inAutoFlow === 'auto-all-chunks' && mySeq === playSeq);
+        };
+        refreshFlowBtns();
+        try {
+          const chunkList = allChunks && (it.chunks || []).length > 1
+            ? [...it.chunks]
+            : [state.activeChunk || state.dissection?.chunk || ''];
+
+          for (let cIdx = 0; cIdx < chunkList.length; cIdx++) {
+            if (mySeq !== playSeq) return;
+            const ch = chunkList[cIdx];
+            if (ch && ch.toLowerCase() !== (state.dissection?.chunk || '').toLowerCase()) {
+              await switchChunkTab(ch, { keepAudio: true });
+              if (mySeq !== playSeq) return;
+            }
+            const curDis = state.dissection;
+            if (!curDis) continue;
+            refreshFlowBtns();
+            const steps = buildChunkFlowSteps(it, curDis);
+            for (let i = 0; i < steps.length; i++) {
+              if (mySeq !== playSeq) return;
+              const st = steps[i];
+              setPlayingHighlight(st.highlightId);
+              refreshFlowBtns();
+              try {
+                const ab = await fetchAudioBuffer({ ...st, priority: 'preview' });
+                if (mySeq !== playSeq) return;
+                const effRate = Number(state.speed || 1.0) * Number(st.tierSpeed || 1.0);
+                await playArrayBuffer(ab, mySeq, effRate);
+                if (mySeq !== playSeq) return;
+                await sleepSeq(Number(st.pauseAfter || 360), mySeq);
+              } catch {}
+            }
+            if (cIdx < chunkList.length - 1) {
+              await sleepSeq(650, mySeq);
+            }
+          }
+        } finally {
+          if (mySeq === playSeq) {
+            state._inAutoFlow = '';
+            setPlayingHighlight('');
+            refreshFlowBtns();
+          } else {
+            state._inAutoFlow = '';
+          }
+        }
       }
 
       let prefetchToken = 0;
@@ -1574,37 +1956,84 @@
         return `${esc(s.slice(0, idx))}<mark>${esc(s.slice(idx, idx + c.length))}</mark>${esc(s.slice(idx + c.length))}`;
       }
 
-      function tokenizeSentence(sentence) {
-        return String(sentence || '').trim().split(/\s+/).filter(Boolean);
-      }
-
-      function computeSelectedChunk() {
-        if (state.selStart < 0 || state.selEnd < 0 || !state.tokens.length) return '';
-        const lo = Math.max(0, Math.min(state.selStart, state.selEnd));
-        const hi = Math.min(state.tokens.length - 1, Math.max(state.selStart, state.selEnd));
-        const slice = state.tokens.slice(lo, hi + 1).join(' ');
-        return slice.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, '').trim();
-      }
-
-      function syncSelectionToChunk(chunkText) {
-        if (!chunkText || !state.tokens.length) {
-          state.selStart = -1;
-          state.selEnd = -1;
-          return;
-        }
-        const cw = chunkText.toLowerCase().split(/\s+/).map((w) => w.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, ''));
-        const tw = state.tokens.map((w) => w.toLowerCase().replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, ''));
-        for (let i = 0; i <= tw.length - cw.length; i++) {
-          let match = true;
-          for (let j = 0; j < cw.length; j++) {
-            if (tw[i + j] !== cw[j]) { match = false; break; }
-          }
-          if (match) {
-            state.selStart = i;
-            state.selEnd = i + cw.length - 1;
-            return;
+      function renderSentenceProseHtml(sentence, savedChunks, activeChunk, pendingChunk) {
+        const s = String(sentence || '');
+        const low = s.toLowerCase();
+        const spans = [];
+        const addSpan = (term, kind) => {
+          const t = String(term || '').trim();
+          if (!t) return;
+          const idx = low.indexOf(t.toLowerCase());
+          if (idx >= 0) spans.push({ start: idx, end: idx + t.length, text: s.slice(idx, idx + t.length), kind });
+        };
+        if (pendingChunk) addSpan(pendingChunk, 'pending');
+        if (activeChunk) addSpan(activeChunk, 'active');
+        (savedChunks || []).forEach((ch) => {
+          if (ch && ch.toLowerCase() !== (activeChunk || '').toLowerCase()) addSpan(ch, 'saved');
+        });
+        // Sort longest/highest priority first when start ties
+        const prio = { pending: 3, active: 2, saved: 1 };
+        spans.sort((a, b) => a.start - b.start || (prio[b.kind] - prio[a.kind]) || (b.end - b.start) - (a.end - a.start));
+        const cleanSpans = [];
+        let cursor = 0;
+        for (const sp of spans) {
+          if (sp.start >= cursor) {
+            cleanSpans.push(sp);
+            cursor = sp.end;
           }
         }
+        if (!cleanSpans.length) return esc(s);
+        let out = '';
+        let pos = 0;
+        for (const sp of cleanSpans) {
+          if (sp.start > pos) out += esc(s.slice(pos, sp.start));
+          if (sp.kind === 'pending') {
+            out += `<mark class="chunk-mark pending">${esc(sp.text)}</mark>`;
+          } else {
+            const cls = sp.kind === 'active' ? 'chunk-mark active' : 'chunk-mark';
+            out += `<mark class="${cls}" data-mark-chunk="${esc(sp.text)}">${esc(sp.text)}</mark>`;
+          }
+          pos = sp.end;
+        }
+        if (pos < s.length) out += esc(s.slice(pos));
+        return out;
+      }
+
+      function extractWordAlignedSelection(proseEl) {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return '';
+        const range = sel.getRangeAt(0);
+        if (!proseEl.contains(range.commonAncestorContainer)) return '';
+        const full = proseEl.textContent || '';
+        const walker = document.createTreeWalker(proseEl, NodeFilter.SHOW_TEXT, null);
+        let pos = 0;
+        let startOff = -1;
+        let endOff = -1;
+        let node;
+        while ((node = walker.nextNode())) {
+          const len = node.nodeValue.length;
+          if (node === range.startContainer) startOff = pos + range.startOffset;
+          if (node === range.endContainer) {
+            endOff = pos + range.endOffset;
+            break;
+          }
+          pos += len;
+        }
+        if (startOff < 0 || endOff < 0 || endOff <= startOff) {
+          const rawFallback = sel.toString().replace(/\s+/g, ' ').trim().replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, '');
+          return rawFallback.split(/\s+/).slice(0, 10).join(' ');
+        }
+        while (startOff < endOff && /\s/.test(full[startOff])) startOff++;
+        while (endOff > startOff && /\s/.test(full[endOff - 1])) endOff--;
+        if (startOff >= endOff) return '';
+        const isWordChar = (ch) => /[A-Za-z0-9\u2019'-]/.test(ch || '');
+        while (startOff > 0 && isWordChar(full[startOff - 1])) startOff--;
+        while (endOff < full.length && isWordChar(full[endOff])) endOff++;
+        let picked = full.slice(startOff, endOff).replace(/\s+/g, ' ').trim();
+        picked = picked.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, '').trim();
+        const words = picked.split(/\s+/).filter(Boolean);
+        if (words.length > 10) picked = words.slice(0, 10).join(' ');
+        return picked;
       }
 
       // ---------------------------------------------------------------------
@@ -1638,21 +2067,32 @@
             state.cloudPack = pack;
           }
           const doneSet = getCloudResolvedSet(pack.date_key || 'today');
-          const mapped = (pack.items || []).map((x) => ({
-            cid: Number(x.cid),
-            again_count: Number(x.again_count || 0),
-            deck_name: x.deck_name || '',
-            deck_short: x.deck_short || '',
-            sentence: x.sentence || '',
-            focus_term: x.focus_term || '',
-            meaning: '',
-            audio_file: '',
-            cloudOrigAudio: x.orig_audio || '',
-            cached_dissection: Boolean(x.dissection),
-            cached_chunk: x.dissection?.chunk || '',
-            cloudDissection: x.dissection || null,
-            resolved_today: doneSet.has(Number(x.cid)),
-          }));
+          const mapped = (pack.items || []).map((x) => {
+            const disList = Array.isArray(x.dissections) && x.dissections.length
+              ? x.dissections
+              : (x.dissection ? [x.dissection] : []);
+            const chunks = Array.isArray(x.chunks) && x.chunks.length
+              ? x.chunks
+              : disList.map((d) => d.chunk).filter(Boolean);
+            return {
+              cid: Number(x.cid),
+              again_count: Number(x.again_count || 0),
+              deck_name: x.deck_name || '',
+              deck_short: x.deck_short || '',
+              sentence: x.sentence || '',
+              focus_term: x.focus_term || '',
+              meaning: '',
+              audio_file: '',
+              cloudOrigAudio: x.orig_audio || '',
+              chunks,
+              chunk_count: chunks.length,
+              cached_dissection: disList.length > 0,
+              cached_chunk: disList[0]?.chunk || chunks[0] || '',
+              cloudDissections: disList,
+              cloudDissection: disList[0] || null,
+              resolved_today: doneSet.has(Number(x.cid)),
+            };
+          });
           const active = mapped.filter((m) => !m.resolved_today);
           const resolved = mapped.filter((m) => m.resolved_today);
           state.queue = {
@@ -1731,7 +2171,7 @@
           listEl.innerHTML = active.map((it) => `
             <button type="button" class="q-item ${state.activeItem?.cid === it.cid ? 'active' : ''}" data-cid="${it.cid}">
               <div class="q-item-top">
-                <span class="q-deck">${esc(it.deck_short)}</span>
+                <span class="q-deck">${esc(it.deck_short)}${it.chunks && it.chunks.length > 1 ? ` · ${it.chunks.length} cụm` : ''}</span>
                 <span class="q-again tabular">×${it.again_count}</span>
               </div>
               <div class="q-focus">${esc(it.cached_chunk || it.focus_term || it.sentence)}</div>
@@ -1774,17 +2214,25 @@
         }
         state.loadingDissect = false;
         state.activeItem = item;
-        state.tokens = tokenizeSentence(item.sentence);
-        state.selStart = -1;
-        state.selEnd = -1;
+        if (!Array.isArray(item.chunks)) {
+          item.chunks = item.user_chunk ? [item.user_chunk] : [];
+        }
+        if (IS_CLOUD && Array.isArray(item.cloudDissections)) {
+          item.cloudDissections.forEach((d) => {
+            if (d?.chunk) state.dissectionCache.set(`${item.cid}|${d.chunk.toLowerCase()}`, d);
+          });
+        }
+        const firstChunk = item.chunks[0] || item.user_chunk || item.cached_chunk || '';
+        state.activeChunk = firstChunk;
+        state.pendingChunk = '';
         state.dissection = null;
         state.finalRevealed = false;
+        state.quizPick = null;
         state.hvptUnmasked = new Set();
         renderQueueRail();
-        if (IS_CLOUD || item.cloudDissection || item.user_chunk) {
-          await runDissection({ chunk: item.user_chunk || item.cached_chunk || '', forceFresh: false, auto: true });
+        if (IS_CLOUD || item.cloudDissection || firstChunk) {
+          await switchChunkTab(firstChunk, { keepAudio: true, forceFetch: !IS_CLOUD });
         } else {
-          // Fresh card on PC: let user hear the original audio and pick their own stuck chunk first
           if (item.audio_file) fetchAudioBuffer({ mediaFile: item.audio_file }).catch(() => null);
           else fetchAudioBuffer({ text: item.sentence, priority: 'prefetch' }).catch(() => null);
           renderStage();
@@ -1794,20 +2242,82 @@
         }
       }
 
+      async function switchChunkTab(chunk, { keepAudio = false, forceFetch = false } = {}) {
+        const it = state.activeItem;
+        if (!it) return;
+        if (!keepAudio) stopAudio();
+        const ch = String(chunk || '').trim();
+        state.activeChunk = ch;
+        state.pendingChunk = '';
+        state.finalRevealed = false;
+        state.quizPick = null;
+        state.hvptUnmasked = new Set();
+
+        const cKey = `${it.cid}|${ch.toLowerCase()}`;
+        const memDis = state.dissectionCache.get(cKey);
+        if (memDis && !forceFetch) {
+          state.dissection = memDis;
+          prefetchDissectionAudio(it, memDis);
+          renderStage();
+          return;
+        }
+        if (IS_CLOUD || Array.isArray(it.cloudDissections)) {
+          const found = (it.cloudDissections || []).find((d) => d?.chunk?.toLowerCase() === ch.toLowerCase()) || it.cloudDissection || null;
+          state.dissection = found;
+          if (found) {
+            state.activeChunk = found.chunk || ch;
+            prefetchDissectionAudio(it, found);
+          }
+          renderStage();
+          return;
+        }
+        await runDissection({ chunk: ch, forceFresh: false });
+      }
+
+      async function removeChunkTab(chunk) {
+        const it = state.activeItem;
+        if (!it || IS_CLOUD) return;
+        stopAudio();
+        try {
+          const res = await fetch('/v1/clinic/chunk/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cid: it.cid, chunk }),
+          });
+          const data = await res.json();
+          if (data?.ok) {
+            it.chunks = data.chunks || [];
+            it.chunk_count = it.chunks.length;
+            it.user_chunk = it.chunks[0] || '';
+            it.cached_chunk = it.chunks[0] || '';
+            state.dissectionCache.delete(`${it.cid}|${chunk.toLowerCase()}`);
+            if ((state.activeChunk || '').toLowerCase() === chunk.toLowerCase()) {
+              if (it.chunks.length > 0) {
+                await switchChunkTab(it.chunks[0]);
+              } else {
+                state.activeChunk = '';
+                state.dissection = null;
+                renderStage();
+              }
+            } else {
+              renderStage();
+            }
+            renderQueueRail();
+            showToast(`Đã bỏ cụm "${chunk}"`);
+          }
+        } catch {
+          showToast('Không xóa được cụm này');
+        }
+      }
+
       let dissectAbortCtrl = null;
       let dissectSeq = 0;
 
-      async function runDissection({ chunk = '', forceFresh = false, auto = false } = {}) {
+      async function runDissection({ chunk = '', forceFresh = false } = {}) {
         if (!state.activeItem) return;
         const targetItem = state.activeItem;
         if (IS_CLOUD || targetItem.cloudDissection) {
-          const dis = targetItem.cloudDissection;
-          state.dissection = dis;
-          if (dis) {
-            syncSelectionToChunk(dis.chunk);
-            prefetchDissectionAudio(targetItem, dis);
-          }
-          renderStage();
+          await switchChunkTab(chunk || targetItem.cached_chunk || '', { keepAudio: true });
           return;
         }
         if (dissectAbortCtrl) {
@@ -1819,6 +2329,7 @@
         state.loadingDissect = true;
         renderStage();
         try {
+          const prefModel = state.config?.preferred_model || localStorage.getItem('clinic_pref_model') || 'auto';
           const res = await fetch('/v1/clinic/dissect', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1830,15 +2341,31 @@
               focus_term: targetItem.focus_term,
               meaning: targetItem.meaning,
               force_fresh: forceFresh,
+              preferred_model: prefModel,
             }),
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const dis = await res.json();
           if (mySeq !== dissectSeq || state.activeItem?.cid !== targetItem.cid) return;
           state.dissection = dis;
-          targetItem.user_chunk = dis.chunk;
-          targetItem.cached_chunk = dis.chunk;
-          syncSelectionToChunk(dis.chunk);
+          state.activeChunk = dis.chunk;
+          state.pendingChunk = '';
+          state.finalRevealed = false;
+          state.quizPick = null;
+          state.hvptUnmasked = new Set();
+
+          if (Array.isArray(dis.card_chunks) && dis.card_chunks.length) {
+            targetItem.chunks = dis.card_chunks;
+          } else {
+            targetItem.chunks = targetItem.chunks || [];
+            if (dis.chunk && !targetItem.chunks.some((c) => c.toLowerCase() === dis.chunk.toLowerCase())) {
+              targetItem.chunks.push(dis.chunk);
+            }
+          }
+          targetItem.chunk_count = targetItem.chunks.length;
+          targetItem.user_chunk = targetItem.chunks[0] || dis.chunk;
+          targetItem.cached_chunk = targetItem.chunks[0] || dis.chunk;
+          state.dissectionCache.set(`${targetItem.cid}|${(dis.chunk || '').toLowerCase()}`, dis);
           renderQueueRail();
           prefetchDissectionAudio(targetItem, dis);
         } catch (err) {
@@ -1887,14 +2414,117 @@
         }
       }
 
+      function buildModelOptionsHtml() {
+        const models = (state.config && Array.isArray(state.config.models) && state.config.models.length)
+          ? state.config.models
+          : [
+              { id: 'auto', label: 'Tự động (Nhanh nhất)', speed_hint: 'Khuyên dùng', recommended: true },
+              { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', speed_hint: 'Rất nhanh ~2-4s', recommended: true },
+            ];
+        const cur = state.config?.preferred_model || localStorage.getItem('clinic_pref_model') || 'auto';
+        const pm = state.probeMap || {};
+        return models.map((m) => {
+          const pr = pm[m.id];
+          let suffix = m.recommended && m.id !== 'auto' ? ' · Khuyên dùng' : (m.id === 'auto' ? '' : ` · ${m.speed_hint.split('·')[0].trim()}`);
+          if (pr) {
+            suffix = pr.ok ? ` · ${(pr.ms / 1000).toFixed(1)}s` : ` · Lỗi ${pr.status || 'timeout'}`;
+          }
+          const sel = m.id === cur ? ' selected' : '';
+          return `<option value="${esc(m.id)}"${sel}>${esc(m.label)}${esc(suffix)}</option>`;
+        }).join('');
+      }
+
+      async function savePreferredModel(modelId) {
+        localStorage.setItem('clinic_pref_model', modelId);
+        if (state.config) state.config.preferred_model = modelId;
+        try {
+          const res = await fetch('/v1/clinic/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ preferred_model: modelId }),
+          });
+          if (res.ok) {
+            const cfg = await res.json();
+            state.config = cfg;
+          }
+          const matched = (state.config?.models || []).find((x) => x.id === modelId);
+          showToast(`Đã chọn model: ${matched ? matched.label : modelId}`);
+        } catch {
+          showToast('Không lưu được lựa chọn model');
+        }
+      }
+
+      async function runProbeModels() {
+        if (state.probingModels || IS_CLOUD) return;
+        state.probingModels = true;
+        renderProbeResults();
+        const miniBtn = $('btn-probe-inline');
+        const setBtn = $('btn-probe-settings');
+        if (miniBtn) { miniBtn.disabled = true; miniBtn.textContent = 'Đang đo...'; }
+        if (setBtn) { setBtn.disabled = true; setBtn.textContent = 'Đang đo tốc độ...'; }
+        try {
+          const res = await fetch('/v1/clinic/probe-models', { method: 'POST' });
+          const data = await res.json();
+          if (!data?.ok) {
+            showToast(data?.error || 'Chưa có Gemini Key để đo');
+            return;
+          }
+          const map = {};
+          (data.results || []).forEach((r) => { map[r.id] = r; });
+          state.probeMap = map;
+          renderProbeResults();
+          const sel = $('sel-model');
+          if (sel) sel.innerHTML = buildModelOptionsHtml();
+          if (data.fastest_model && map[data.fastest_model]) {
+            showToast(`Nhanh nhất lúc này: ${data.fastest_model} (${(map[data.fastest_model].ms / 1000).toFixed(2)}s)`);
+          } else {
+            showToast('Hiện các model đều đang bận hoặc timeout');
+          }
+        } catch {
+          showToast('Không đo được tốc độ model');
+        } finally {
+          state.probingModels = false;
+          const b1 = $('btn-probe-inline');
+          const b2 = $('btn-probe-settings');
+          if (b1) { b1.disabled = false; b1.textContent = 'Đo tốc độ'; }
+          if (b2) { b2.disabled = false; b2.textContent = 'Đo tốc độ model'; }
+        }
+      }
+
+      function renderProbeResults() {
+        const box = $('probe-results-box');
+        if (!box) return;
+        if (state.probingModels) {
+          box.style.display = 'flex';
+          box.innerHTML = '<div style="color:var(--muted);">Đang ping song song các model bằng API key của bạn...</div>';
+          return;
+        }
+        const pm = state.probeMap;
+        if (!pm) { box.style.display = 'none'; return; }
+        const rows = Object.values(pm).sort((a, b) => (a.ok === b.ok ? a.ms - b.ms : (a.ok ? -1 : 1)));
+        box.style.display = 'flex';
+        box.innerHTML = rows.map((r) => `
+          <div class="probe-row">
+            <span>${esc(r.id)}</span>
+            <span class="tabular" style="color:${r.ok ? 'var(--sage)' : 'var(--danger)'};">${r.ok ? `${r.ms} ms` : `HTTP ${r.status || 'timeout'}`}</span>
+          </div>
+        `).join('');
+      }
+
       function renderStage() {
         const it = state.activeItem;
         if (!it) { renderEmptyStage(); return; }
         const dis = state.dissection;
-        const selectedChunk = computeSelectedChunk();
+        const savedChunks = Array.isArray(it.chunks) ? it.chunks : [];
+        const activeChunk = state.activeChunk || dis?.chunk || savedChunks[0] || '';
+        const pendingChunk = state.pendingChunk || '';
+        const actionChunk = pendingChunk || '';
         const isResolved = Boolean(it.resolved_today);
         const hvpt = dis?.hvpt || [];
         const ladder = dis?.ladder || [];
+        const fc = dis?.final_check || {};
+        const quizOpts = Array.isArray(fc.options) ? fc.options : [];
+        const quizCorrect = Number(fc.correct_index ?? 0);
 
         const stage = $('stage');
         stage.innerHTML = `
@@ -1904,32 +2534,55 @@
                 <span>${esc(it.deck_name)}</span>
                 ${it.again_count > 0 ? `<span class="count-tag tabular">Bấm 1 ×${it.again_count}</span>` : ''}
               </span>
-              <div class="seg-group" role="group" aria-label="Tốc độ đọc">
-                ${[0.85, 1.0, 1.15].map((sp) => `<button type="button" class="seg-btn ${Math.abs(state.speed - sp) < 0.02 ? 'active' : ''}" data-speed="${sp}">${sp}×</button>`).join('')}
+              <div class="stage-tools-right">
+                ${IS_CLOUD ? '' : `
+                  <div class="model-bar">
+                    <select class="model-select" id="sel-model" aria-label="Chọn model AI">${buildModelOptionsHtml()}</select>
+                    <button type="button" class="probe-mini-btn" id="btn-probe-inline" title="Kiểm tra nhanh model nào đang phản hồi nhanh nhất">${state.probingModels ? 'Đang đo...' : 'Đo tốc độ'}</button>
+                  </div>
+                `}
+                <div class="seg-group" role="group" aria-label="Tốc độ đọc">
+                  ${[0.85, 1.0, 1.15].map((sp) => `<button type="button" class="seg-btn ${Math.abs(state.speed - sp) < 0.02 ? 'active' : ''}" data-speed="${sp}">${sp}×</button>`).join('')}
+                </div>
               </div>
             </div>
 
-            <div class="sentence-canvas ${state.blindOriginal ? 'blind-text' : ''}" id="sent-canvas">
-              ${state.tokens.map((tok, i) => {
-                const inSel = state.selStart >= 0 && i >= Math.min(state.selStart, state.selEnd) && i <= Math.max(state.selStart, state.selEnd);
-                return `<button type="button" class="word-tok ${inSel ? 'selected' : ''}" data-idx="${i}">${esc(tok)}</button>`;
-              }).join('')}
-            </div>
+            <p class="sentence-prose ${state.blindOriginal ? 'blind-text' : ''}" id="sent-prose">${renderSentenceProseHtml(it.sentence, savedChunks, activeChunk, pendingChunk)}</p>
 
-            <p class="tap-hint">${selectedChunk
-              ? `Đang khoanh cụm: <strong>${esc(selectedChunk)}</strong> (chạm từ khác hoặc bôi đen để đổi vùng chọn)`
-              : (IS_CLOUD ? 'Chạm vào cụm bạn muốn luyện lại.' : 'Chạm vào 1 từ, chạm 2 đầu cụm, hoặc kéo bôi đen đúng chỗ bạn nghe trượt.')}</p>
+            ${savedChunks.length ? `
+              <div class="chunk-tabs" role="tablist" aria-label="Các cụm đã mổ xẻ trong câu">
+                ${savedChunks.map((ch) => {
+                  const isAct = ch.toLowerCase() === activeChunk.toLowerCase();
+                  return `
+                    <span class="chunk-tab ${isAct ? 'active' : ''}">
+                      <button type="button" class="chunk-tab-btn" role="tab" aria-selected="${isAct}" data-tab-chunk="${esc(ch)}">${esc(ch)}</button>
+                      ${IS_CLOUD ? '' : `
+                        <button type="button" class="chunk-tab-rm" data-rm-chunk="${esc(ch)}" aria-label="Bỏ cụm ${esc(ch)}" title="Bỏ cụm này">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                      `}
+                    </span>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <p class="tap-hint">${actionChunk
+              ? `Đã quét cụm mới: <strong>${esc(actionChunk)}</strong> (bấm nút bên dưới để thêm tab mổ xẻ — không làm mất cụm cũ)`
+              : (IS_CLOUD
+                ? (savedChunks.length > 1 ? 'Chạm vào từng tab cụm ở trên để đổi qua lại, hoặc bấm Chạy tất cả.' : 'Bấm Chạy tất cả từng bước hoặc nghe từng phần bên dưới.')
+                : 'Kéo chuột quét qua đúng cụm bạn nghe trượt trên câu — có thể thêm nhiều cụm khác nhau trên cùng 1 câu.')}</p>
 
             <div class="controls-row">
-              <button type="button" class="btn ${selectedChunk && !IS_CLOUD ? '' : 'primary'}" id="btn-play-orig" data-play-id="orig">
+              <button type="button" class="btn ${actionChunk && !IS_CLOUD ? '' : (dis ? '' : 'primary')}" id="btn-play-orig" data-play-id="orig">
                 <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span>Nghe câu gốc</span>
               </button>
               <button type="button" class="btn" id="btn-toggle-orig">${state.blindOriginal ? 'Hiện chữ câu gốc' : 'Nghe mù câu gốc'}</button>
-              ${IS_CLOUD ? '' : (selectedChunk
-                ? `<button type="button" class="btn primary" id="btn-dissect-sel">${state.loadingDissect ? 'Đang mổ xẻ cụm này...' : 'Mổ xẻ cụm này'}</button>
-                   <button type="button" class="btn subtle" id="btn-clear-sel">Bỏ chọn</button>`
-                : `<button type="button" class="btn subtle" id="btn-dissect-auto">${state.loadingDissect ? 'Đang mổ xẻ...' : 'Để AI tự bắt cụm khó'}</button>`)}
+              ${IS_CLOUD ? '' : (actionChunk
+                ? `<button type="button" class="btn primary" id="btn-dissect-sel">${state.loadingDissect ? 'Đang mổ xẻ...' : `+ Mổ xẻ: "${esc(actionChunk)}"`}</button>
+                   <button type="button" class="btn subtle" id="btn-clear-sel">Bỏ quét</button>`
+                : `<button type="button" class="btn ${dis ? 'subtle' : ''}" id="btn-dissect-auto">${state.loadingDissect ? 'Đang mổ xẻ...' : (dis ? '+ AI bắt thêm cụm' : 'Để AI tự bắt cụm khó')}</button>`)}
             </div>
           </article>
 
@@ -1942,10 +2595,27 @@
           ` : !dis ? (IS_CLOUD ? '' : `
             <article class="stage-block">
               <div class="blind-box" style="margin:0;">
-                <p class="blind-cover" style="margin:0;">Bấm <strong>Nghe câu gốc</strong> ở trên, rồi chạm chọn (hoặc kéo bôi đen) đúng 1–5 từ khiến bạn đứt mạch và bấm <strong>Mổ xẻ cụm này</strong>.</p>
+                <p class="blind-cover" style="margin:0;">Bấm <strong>Nghe câu gốc</strong> ở trên, rồi kéo quét chuột qua đúng cụm khiến bạn đứt mạch và bấm <strong>+ Mổ xẻ</strong>.</p>
               </div>
             </article>
           `) : dis ? `
+            <div class="flow-bar">
+              <div class="flow-actions">
+                <button type="button" class="btn primary" id="btn-auto-flow" data-play-id="auto-flow">
+                  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span>Chạy tất cả từng bước</span>
+                </button>
+                ${savedChunks.length > 1 ? `
+                  <button type="button" class="btn" id="btn-auto-all-chunks" data-play-id="auto-all-chunks">
+                    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <span>Chạy hết ${savedChunks.length} cụm</span>
+                  </button>
+                ` : ''}
+                ${IS_CLOUD ? '' : `<button type="button" class="btn subtle" id="btn-regen-cur" title="Tạo lại câu mới cho cụm đang mở">Tạo lại cụm này</button>`}
+              </div>
+              <span class="model-meta-pill">${dis.model ? `AI: ${esc(dis.model)}` : ''}</span>
+            </div>
+
             <article class="stage-block">
               <div class="sec-title-row">
                 <h2 class="sec-h2">Bóc lớp cụm trượt</h2>
@@ -1972,7 +2642,7 @@
 
             <article class="stage-block">
               <div class="sec-title-row">
-                <h2 class="sec-h2">Phá học vẹt · 3 câu ngắn đa giọng</h2>
+                <h2 class="sec-h2">Tăng tải đa giọng · Chuẩn TOEIC 495</h2>
                 <button type="button" class="btn subtle" id="btn-toggle-hvpt-blind" style="padding:0.35rem 0.7rem; font-size:0.8rem;">
                   ${state.blindAll ? 'Hiện hết chữ' : 'Ẩn hết chữ (Nghe mù)'}
                 </button>
@@ -1980,14 +2650,18 @@
               <div class="hvpt-list">
                 ${hvpt.map((h, i) => {
                   const masked = state.blindAll && !state.hvptUnmasked.has(i);
+                  const lvl = Number(h.level || (i + 1));
+                  const tierLabel = h.tier_label || (lvl === 1 ? 'Mức 1 · Khóa âm' : lvl === 2 ? 'Mức 2 · Chôn giữa câu' : 'Mức 3 · Chịu tải 495');
+                  const tierSpd = Number(h.target_speed || (lvl === 1 ? 1.0 : lvl === 2 ? 1.05 : 1.1));
                   return `
                     <div class="hvpt-row">
-                      <button type="button" class="hvpt-play" data-hvpt-idx="${i}" data-play-id="hvpt-${i}" aria-label="Nghe câu ${i + 1} giọng ${esc(h.accent)}">
+                      <button type="button" class="hvpt-play" data-hvpt-idx="${i}" data-play-id="hvpt-${i}" aria-label="Nghe ${esc(tierLabel)} giọng ${esc(h.accent)}">
                         <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                       </button>
                       <div class="hvpt-body">
                         <div class="hvpt-meta">
                           <span class="acc-tag">${esc(h.accent)}</span>
+                          <span class="tier-tag lvl-${lvl}">${esc(tierLabel)} · ${tierSpd}×</span>
                           <span class="acc-voice">${esc(h.engine)} · ${esc(h.voice)}</span>
                         </div>
                         <p class="hvpt-sent ${masked ? 'masked' : ''}">${highlightChunk(h.text, dis.chunk)}</p>
@@ -2000,31 +2674,62 @@
               <div class="controls-row" style="margin-top:0.75rem;">
                 <button type="button" class="btn" id="btn-play-hvpt-all" data-play-id="hvpt-all">
                   <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                  <span>Nghe liền 3 giọng</span>
+                  <span>Nghe liền 3 mức tăng tải</span>
                 </button>
               </div>
             </article>
 
             <article class="stage-block">
               <div class="sec-title-row">
-                <h2 class="sec-h2">Chốt thông tai</h2>
+                <h2 class="sec-h2">Chốt thông tai · Kiểm tra nghe mù 1 chạm</h2>
                 <button type="button" class="btn subtle" id="btn-reveal-final" style="padding:0.35rem 0.7rem; font-size:0.8rem;">
-                  ${state.finalRevealed ? 'Ẩn chữ câu chốt' : 'Xem chữ đối chiếu'}
+                  ${state.finalRevealed ? 'Ẩn chữ đối chiếu' : 'Xem chữ đối chiếu'}
                 </button>
               </div>
               <div class="blind-box">
                 ${state.finalRevealed
-                  ? `<p class="final-revealed-text">${highlightChunk(dis.final_check?.text || '', dis.chunk)}</p>
-                     <p class="final-revealed-meaning">${esc(dis.final_check?.meaning || '')}</p>`
-                  : `<p class="blind-cover">Nhắm mắt nghe mù câu kiểm tra cuối — nắm được trọn ý là não đã khóa xong cụm này.</p>`}
+                  ? `<p class="final-revealed-text">${highlightChunk(fc.text || '', dis.chunk)}</p>
+                     <p class="final-revealed-meaning">${esc(fc.meaning || '')}</p>`
+                  : `<p class="blind-cover">Nghe câu kiểm tra ở tốc độ thực chiến rồi chạm chọn đúng 1 đáp án bên dưới (không nhìn chữ trước).</p>`}
               </div>
+
+              ${quizOpts.length >= 3 ? `
+                <div class="quiz-wrap">
+                  <p class="quiz-q">${esc(fc.question || 'What is the main point of this statement?')}</p>
+                  <div class="quiz-opts">
+                    ${quizOpts.slice(0, 3).map((opt, idx) => {
+                      const picked = state.quizPick !== null;
+                      let cls = '';
+                      if (picked) {
+                        if (idx === quizCorrect) cls = 'correct';
+                        else if (idx === state.quizPick) cls = 'wrong';
+                      }
+                      const keyLet = ['A', 'B', 'C'][idx] || String(idx + 1);
+                      return `
+                        <button type="button" class="quiz-opt ${cls}" data-quiz-idx="${idx}">
+                          <span class="quiz-opt-key">${keyLet}</span>
+                          <span>${esc(opt)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${state.quizPick !== null ? `
+                    <p class="quiz-feedback ${state.quizPick === quizCorrect ? 'ok' : 'bad'}">
+                      ${state.quizPick === quizCorrect
+                        ? 'Chuẩn xác — tai bạn đã bắt trọn ý ở tốc độ thực chiến.'
+                        : 'Chưa khớp — đối chiếu lại chữ ở trên rồi bấm nghe lại một lượt.'}
+                    </p>
+                  ` : ''}
+                </div>
+              ` : ''}
+
               <div class="controls-row">
                 <button type="button" class="btn" id="btn-play-final" data-play-id="final">
                   <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                   <span>Nghe mù câu chốt</span>
                 </button>
                 ${it.cid > 0 ? `
-                  <button type="button" class="btn ${isResolved ? 'subtle' : 'sage'}" id="btn-resolve-card">
+                  <button type="button" class="btn ${isResolved ? 'subtle' : (state.quizPick === quizCorrect ? 'sage' : 'sage')}" id="btn-resolve-card">
                     ${isResolved ? 'Đánh dấu chưa thông' : 'Đã thông tai · Câu tiếp'}
                   </button>
                 ` : ''}
@@ -2042,41 +2747,46 @@
           };
         });
 
-        stage.querySelectorAll('.word-tok').forEach((tokBtn) => {
-          tokBtn.onclick = () => {
-            const idx = Number(tokBtn.dataset.idx);
-            if (state.selStart < 0 || (state.selStart !== state.selEnd)) {
-              state.selStart = idx;
-              state.selEnd = idx;
-            } else if (state.selStart === idx) {
-              state.selStart = -1;
-              state.selEnd = -1;
-            } else {
-              state.selEnd = idx;
-            }
-            renderStage();
-          };
-        });
+        const selModel = $('sel-model');
+        if (selModel) {
+          selModel.onchange = () => savePreferredModel(selModel.value);
+        }
+        const probeInline = $('btn-probe-inline');
+        if (probeInline) probeInline.onclick = () => runProbeModels();
 
-        const sentCanvas = $('sent-canvas');
-        if (sentCanvas && !IS_CLOUD) {
-          sentCanvas.addEventListener('mouseup', () => {
+        const sentProse = $('sent-prose');
+        if (sentProse && !IS_CLOUD && !state.blindOriginal) {
+          sentProse.addEventListener('mouseup', () => {
             const sel = window.getSelection();
             if (!sel || sel.isCollapsed) return;
-            const hitIndices = [];
-            sentCanvas.querySelectorAll('.word-tok').forEach((btn) => {
-              try {
-                if (sel.containsNode(btn, true)) hitIndices.push(Number(btn.dataset.idx));
-              } catch {}
-            });
-            if (hitIndices.length > 0) {
-              sel.removeAllRanges();
-              state.selStart = Math.min(...hitIndices);
-              state.selEnd = Math.max(...hitIndices);
+            const picked = extractWordAlignedSelection(sentProse);
+            if (picked) {
+              try { sel.removeAllRanges(); } catch {}
+              state.pendingChunk = picked;
               renderStage();
             }
           });
         }
+
+        stage.querySelectorAll('[data-mark-chunk]').forEach((mEl) => {
+          mEl.onclick = (ev) => {
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed) return;
+            ev.stopPropagation();
+            const ch = mEl.dataset.markChunk;
+            if (ch) switchChunkTab(ch);
+          };
+        });
+
+        stage.querySelectorAll('[data-tab-chunk]').forEach((b) => {
+          b.onclick = () => switchChunkTab(b.dataset.tabChunk);
+        });
+        stage.querySelectorAll('[data-rm-chunk]').forEach((b) => {
+          b.onclick = (ev) => {
+            ev.stopPropagation();
+            removeChunkTab(b.dataset.rmChunk);
+          };
+        });
 
         $('btn-play-orig').onclick = () => {
           if (it.cloudOrigAudio) playSingle({ cloudAudio: it.cloudOrigAudio }, 'orig');
@@ -2085,13 +2795,20 @@
         };
         $('btn-toggle-orig').onclick = () => { state.blindOriginal = !state.blindOriginal; renderStage(); };
         const disBtn = $('btn-dissect-sel');
-        if (disBtn) disBtn.onclick = () => runDissection({ chunk: computeSelectedChunk(), forceFresh: true });
+        if (disBtn) disBtn.onclick = () => runDissection({ chunk: state.pendingChunk, forceFresh: false });
         const disAutoBtn = $('btn-dissect-auto');
         if (disAutoBtn) disAutoBtn.onclick = () => runDissection({ chunk: '', forceFresh: true });
         const clearSelBtn = $('btn-clear-sel');
-        if (clearSelBtn) clearSelBtn.onclick = () => { state.selStart = -1; state.selEnd = -1; renderStage(); };
+        if (clearSelBtn) clearSelBtn.onclick = () => { state.pendingChunk = ''; renderStage(); };
 
         if (dis) {
+          const autoBtn = $('btn-auto-flow');
+          if (autoBtn) autoBtn.onclick = () => runAutoFlow(false);
+          const allChunksBtn = $('btn-auto-all-chunks');
+          if (allChunksBtn) allChunksBtn.onclick = () => runAutoFlow(true);
+          const regenBtn = $('btn-regen-cur');
+          if (regenBtn) regenBtn.onclick = () => runDissection({ chunk: dis.chunk, forceFresh: true });
+
           stage.querySelectorAll('[data-lad-idx]').forEach((b) => {
             b.onclick = () => {
               const s = ladder[Number(b.dataset.ladIdx)];
@@ -2099,7 +2816,7 @@
             };
           });
           $('btn-play-ladder').onclick = () => {
-            playSequence(ladder.map((s, idx) => (s.audio ? { cloudAudio: s.audio, highlightId: `lad-${idx}` } : { text: s.text, highlightId: `lad-${idx}` })), 'lad-all');
+            playSequence(ladder.map((s, idx) => (s.audio ? { cloudAudio: s.audio, highlightId: `lad-${idx}`, pauseAfter: 300 } : { text: s.text, highlightId: `lad-${idx}`, pauseAfter: 300 })), 'lad-all');
           };
 
           $('btn-toggle-hvpt-blind').onclick = () => {
@@ -2111,7 +2828,7 @@
           stage.querySelectorAll('[data-hvpt-idx]').forEach((b) => {
             b.onclick = () => {
               const h = hvpt[Number(b.dataset.hvptIdx)];
-              if (h) playSingle(h.audio ? { cloudAudio: h.audio } : { text: h.text, engine: h.engine, voice: h.voice }, b.dataset.playId);
+              if (h) playSingle(h.audio ? { cloudAudio: h.audio, tierSpeed: h.target_speed || 1.0 } : { text: h.text, engine: h.engine, voice: h.voice, tierSpeed: h.target_speed || 1.0 }, b.dataset.playId);
             };
           });
 
@@ -2125,20 +2842,34 @@
           });
 
           $('btn-play-hvpt-all').onclick = () => {
-            playSequence(hvpt.map((h, i) => (h.audio ? { cloudAudio: h.audio, highlightId: `hvpt-${i}` } : { text: h.text, engine: h.engine, voice: h.voice, highlightId: `hvpt-${i}` })), 'hvpt-all');
+            playSequence(hvpt.map((h, i) => (h.audio
+              ? { cloudAudio: h.audio, tierSpeed: h.target_speed || 1.0, highlightId: `hvpt-${i}`, pauseAfter: 420 }
+              : { text: h.text, engine: h.engine, voice: h.voice, tierSpeed: h.target_speed || 1.0, highlightId: `hvpt-${i}`, pauseAfter: 420 })), 'hvpt-all');
           };
+
+          stage.querySelectorAll('[data-quiz-idx]').forEach((b) => {
+            b.onclick = () => {
+              const idx = Number(b.dataset.quizIdx);
+              state.quizPick = idx;
+              if (idx !== quizCorrect) state.finalRevealed = true;
+              renderStage();
+            };
+          });
 
           $('btn-reveal-final').onclick = () => { state.finalRevealed = !state.finalRevealed; renderStage(); };
           $('btn-play-final').onclick = () => {
-            const fc = dis.final_check;
-            if (fc?.audio) playSingle({ cloudAudio: fc.audio }, 'final');
-            else if (fc?.text) playSingle({ text: fc.text }, 'final');
+            if (fc?.audio) playSingle({ cloudAudio: fc.audio, tierSpeed: 1.05 }, 'final');
+            else if (fc?.text) playSingle({ text: fc.text, tierSpeed: 1.05 }, 'final');
           };
 
           const resolveBtn = $('btn-resolve-card');
           if (resolveBtn) {
             resolveBtn.onclick = () => toggleResolveActive();
           }
+        }
+        const mobPlay = $('mob-play');
+        if (mobPlay && !activePlayingId) {
+          mobPlay.textContent = dis ? 'Chạy tất cả' : 'Nghe gốc';
         }
       }
 
@@ -2236,6 +2967,7 @@
         box.innerHTML = `${cfg.has_keys
           ? `<strong>Gemini AI:</strong> Đã đồng bộ ${cfg.key_count} key (${esc((cfg.masked_keys || []).join(', '))})`
           : `<strong>Gemini AI:</strong> Chưa có API Key — hiện đang dùng chế độ phân tích cơ bản. Mở Extension trên PC hoặc dán Key bên dưới.`}<br><span style="color:var(--dim);">Giọng xoay vòng: ${esc(accents)}</span>`;
+        renderProbeResults();
       }
 
       // Wire static controls
@@ -2297,6 +3029,7 @@
           meaning: '',
           audio_file: '',
           resolved_today: false,
+          chunks: chunk ? [chunk] : [],
           user_chunk: chunk,
           cached_chunk: chunk,
         }, false);
@@ -2320,21 +3053,43 @@
 
       $('btn-clear-cache').onclick = async () => {
         await fetch('/v1/clinic/cache/clear', { method: 'POST' });
+        state.dissectionCache.clear();
         showToast('Đã xóa cache bài mổ xẻ');
-        if (state.activeItem) await runDissection({ chunk: computeSelectedChunk(), forceFresh: true });
+        if (state.activeItem) await runDissection({ chunk: state.activeChunk || state.pendingChunk || '', forceFresh: true });
       };
+
+      const probeSetBtn = $('btn-probe-settings');
+      if (probeSetBtn) probeSetBtn.onclick = () => runProbeModels();
+
+      // Support touch/mobile handle sweeping cleanly inside #sent-prose
+      let selTimer = null;
+      document.addEventListener('selectionchange', () => {
+        if (IS_CLOUD || state.blindOriginal) return;
+        const prose = $('sent-prose');
+        const sel = window.getSelection();
+        if (!prose || !sel || sel.isCollapsed || !prose.contains(sel.anchorNode)) return;
+        if (!('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
+        clearTimeout(selTimer);
+        selTimer = setTimeout(() => {
+          const picked = extractWordAlignedSelection(prose);
+          if (picked && picked !== state.pendingChunk) {
+            state.pendingChunk = picked;
+            try { window.getSelection().removeAllRanges(); } catch {}
+            renderStage();
+          }
+        }, 220);
+      });
 
       // Mobile sticky dock actions
       $('mob-play').onclick = () => {
-        if (activePlayingId) { stopAudio(); return; }
+        if (activePlayingId || state._inAutoFlow) { stopAudio(); return; }
         const dis = state.dissection;
         if (!dis) {
           if (state.activeItem?.audio_file) playSingle({ mediaFile: state.activeItem.audio_file }, 'orig');
           else if (state.activeItem) playSingle({ text: state.activeItem.sentence }, 'orig');
           return;
         }
-        const ladderPlay = $('btn-play-hvpt-all') || $('btn-play-ladder');
-        ladderPlay?.click();
+        runAutoFlow(false);
       };
       $('mob-blind').onclick = () => {
         state.blindAll = !state.blindAll;
